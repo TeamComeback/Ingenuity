@@ -219,5 +219,49 @@
     }
    ]
   }
- ]
+ ],
+ "agents": {
+  "historian": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  },
+  "scout": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  },
+  "closer": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  },
+  "professor": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  },
+  "skeptic": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  },
+  "auditor": {
+   "live": false,
+   "last_run": null,
+   "status": null,
+   "findings": 0,
+   "asks_owner": []
+  }
+ }
 }

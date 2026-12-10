@@ -16,7 +16,11 @@
    "source": "Overseer 2026-12-10",
    "opened": "2026-12-10",
    "evidence": "Today the Overseer sees live games only through manual app backups. Stage 2 of the gate (150 live games with closes) is impossible without a steady feed. Requires extracting the engine from index.html with byte-identical outputs on fixed seeds (refactor, not a maths change) and an odds key in Actions Secrets (owner).",
-   "next": "Build by 2027-03-01. Step 1: extract engine to engine.js and prove identical outputs on the 466 snapshot games."
+   "next": "Build by 2027-03-01. Step 1: extract engine to engine.js and prove identical outputs on the 466 snapshot games.",
+   "agents": [
+    "closer",
+    "scout"
+   ]
   },
   {
    "id": "I-002",
@@ -24,8 +28,12 @@
    "status": "shadow",
    "source": "Overseer audit 2026-12-10",
    "opened": "2026-12-10",
-   "evidence": "2026: gap 1-1.5 hit 60.0% (n=50), 1.5+ hit 58.8% (n=17); gap under 0.5 hit 39.2% (n=120). Found by slicing, so not evidence yet.",
-   "next": "Pass if >= 52.4% over >= 150 qualifying 2027 games. Fail closes the idea for good."
+   "evidence": "2026: gap 1-1.5 hit 60.0% (n=50), 1.5+ hit 58.8% (n=17); gap under 0.5 hit 39.2% (n=120). Found by slicing, so not evidence yet. Theory backtest (872 games, last total or close): 59.1% on 110 games, +12.1% ROI, q 0.77; halves 65.5% / 52.7%.",
+   "next": "Pass if >= 52.4% over >= 150 qualifying 2027 games. Fail closes the idea for good.",
+   "agents": [
+    "auditor",
+    "closer"
+   ]
   },
   {
    "id": "I-003",
@@ -61,7 +69,10 @@
    "source": "Overseer audit",
    "opened": "2026-12-10",
    "evidence": "Bias -1.82 runs, CI -3.33 to -0.27, but n=23 and found by searching 4 buckets. Gate: MAE 3.459 -> 3.454, P(better) 0.70, touches 3% of games.",
-   "next": "Re-test after 40+ cold games in 2027 (April and late September)."
+   "next": "Re-test after 40+ cold games in 2027 (April and late September).",
+   "agents": [
+    "historian"
+   ]
   },
   {
    "id": "I-007",
@@ -70,7 +81,10 @@
    "source": "Overseer audit",
    "opened": "2026-12-10",
    "evidence": "Bias -0.70 (n=60). Gate: MAE 3.459 -> 3.454, P(better) 0.888 (bar 0.90). Closest to passing.",
-   "next": "Re-run the gate on 2026 + 2027 games combined at the first in-season review with 30+ new wind-in games."
+   "next": "Re-run the gate on 2026 + 2027 games combined at the first in-season review with 30+ new wind-in games.",
+   "agents": [
+    "historian"
+   ]
   },
   {
    "id": "I-008",
@@ -124,7 +138,10 @@
    "source": "Owner question 2026-10-22",
    "opened": "2026-12-10",
    "evidence": "These three still need a button press; fatigue must be same-day. Folds into I-001.",
-   "next": "Before Opening Day 2027."
+   "next": "Before Opening Day 2027.",
+   "agents": [
+    "scout"
+   ]
   },
   {
    "id": "I-014",
@@ -133,7 +150,10 @@
    "source": "Stats automation work, Oct 2026",
    "opened": "2026-12-10",
    "evidence": "MLB sports/1/players lacks currentTeam for most players in the offseason; fetch_stats.py already routes via 40-man rosters. The app should do the same.",
-   "next": "Repair PR before March 1."
+   "next": "Repair PR before March 1.",
+   "agents": [
+    "scout"
+   ]
   },
   {
    "id": "I-015",
@@ -160,7 +180,11 @@
    "source": "Overseer mission",
    "opened": "2026-12-10",
    "evidence": "2026: MAE 3.539 model vs 3.531 close (276 games). Slope of (final-close) on (model-close) 0.07, 95% CI -0.68 to +0.88: no detectable edge. Line moved toward the model 44 of 88 times.",
-   "next": "This is the scoreboard. Every review reports it; it is the number that has to move."
+   "next": "This is the scoreboard. Every review reports it; it is the number that has to move.",
+   "agents": [
+    "closer",
+    "auditor"
+   ]
   },
   {
    "id": "I-018",
@@ -169,7 +193,10 @@
    "source": "Overseer audit 2026-12-10",
    "opened": "2026-12-10",
    "evidence": "307 of 466 v2.7 projections used roster guesses for both sides. Against the close: lineup-confirmed games had model error 3.436 vs close 3.444 (n=108); roster-guess games 3.605 vs 3.586 (n=168). Small and unproven, but the right direction, and the cheapest edge: the close already knows the lineups.",
-   "next": "Make the I-001 pipeline re-project each game when both lineups post, and record both projections so 2027 measures the difference directly."
+   "next": "Make the I-001 pipeline re-project each game when both lineups post, and record both projections so 2027 measures the difference directly.",
+   "agents": [
+    "scout"
+   ]
   },
   {
    "id": "I-019",
@@ -179,6 +206,48 @@
    "opened": "2026-12-10",
    "evidence": "Removing BET_HISTORY from index.html stops publishing it on the live site and in the current file, but every earlier commit still contains it. A force-push rewrite breaks every clone and open branch, and GitHub keeps pull-request refs until Support purges them. The clean options are a fresh public repo started from today's tree, or accepting what is already published.",
    "next": "Owner: leave as is, or start fresh."
+  },
+  {
+   "id": "I-020",
+   "title": "Overs in September (market slow to follow late-season scoring)",
+   "status": "parked",
+   "agents": [
+    "historian"
+   ],
+   "source": "Theory backtest 2026-12-10 (T18 mirror)",
+   "opened": "2026-12-10",
+   "evidence": "57.3% overs on 328 September games, +9.8% ROI, p 0.009 but q 0.21 after correcting for 22 tests; halves 60.4% / 54.3%. One season, one month.",
+   "next": "Historian: re-test on 2015-2025 closing totals once a source is verified. Passes only if it holds in most prior seasons."
+  },
+  {
+   "id": "I-021",
+   "title": "Public betting angles against the 2026 totals (21 theories)",
+   "status": "rejected",
+   "agents": [
+    "historian",
+    "skeptic"
+   ],
+   "source": "Theory backtest 2026-12-10",
+   "opened": "2026-12-10",
+   "evidence": "Weather, travel, day-after-night, getaway day, series opener, umpire (walk-forward), team over/under streaks, line movement (follow and fade), juiced side, high and low totals, Sundays: none survives correction (all q >= 0.77 except T18 at 0.21). tools/theory_backtest.py, data/season-2026/backtest-theories.json.",
+   "next": "Reopen any one only with new seasons of data (Historian) or a mechanism the market is slow to price (Professor)."
+  },
+  {
+   "id": "I-022",
+   "title": "Six specialist agents report to the Overseer",
+   "status": "done",
+   "agents": [
+    "historian",
+    "scout",
+    "closer",
+    "professor",
+    "skeptic",
+    "auditor"
+   ],
+   "source": "Owner, 2026-12-10 ('Please Build')",
+   "opened": "2026-12-10",
+   "evidence": "overseer/agents/ (roles, framework), tools/agents.py (brief, save, check). All in shadow. Reports are checked by the Overseer check on every pull request.",
+   "next": "Owner branches one chat per agent; Skeptic first."
   }
  ]
 }

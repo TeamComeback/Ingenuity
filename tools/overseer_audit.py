@@ -68,7 +68,11 @@ def integrity():
     for path, digest in state.get("frozen_sha256", {}).items():
         if not os.path.exists(J(path)): fails.append(f"frozen file `{path}` is missing")
         elif sha(J(path)) != digest: fails.append(f"frozen file `{path}` was modified (frozen data must be re-frozen under a new name, never edited)")
-    # 4. secrets
+    # 4. agent reports follow the framework (tools/agents.py)
+    if os.path.exists(J("overseer/agents/roles.json")):
+        sys.path.insert(0, J("tools")); import agents
+        fails += agents.check()
+    # 5. secrets
     pat = re.compile(r"(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9]{32,}|AKIA[0-9A-Z]{16}|apiKey=[0-9a-f]{24,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
     for f in files:
         if f.startswith("data/stats/") or not os.path.isfile(J(f)): continue
@@ -160,6 +164,19 @@ def scoreboard(G, mk):
     }
 
 
+def agent_status():
+    if not os.path.exists(J("overseer/agents/roles.json")): return None
+    roles = json.load(open(J("overseer/agents/roles.json")))["roles"]
+    live = set(json.load(open(J("overseer/STATE.json"))).get("agents_live", []))
+    out = {}
+    for r in roles:
+        f = J("overseer/agents", r + ".json")
+        rep = json.load(open(f)) if os.path.exists(f) else None
+        out[r] = {"live": r in live, "last_run": rep and rep.get("run_at"), "status": rep and rep.get("status"),
+                  "findings": len((rep or {}).get("findings", [])), "asks_owner": (rep or {}).get("asks_owner", [])}
+    return out
+
+
 def main():
     check_only = "--check" in sys.argv
     fails, _ = integrity()
@@ -168,7 +185,8 @@ def main():
         print("integrity:", "OK" if not fails else f"{len(fails)} failure(s)")
         sys.exit(1 if fails else 0)
     G = games(); mk = market(G)
-    out = {"integrity_failures": fails, "games": len(G), "standard": scoreboard(G, mk), "market": mk, "segments": segments(G)}
+    out = {"integrity_failures": fails, "games": len(G), "standard": scoreboard(G, mk), "market": mk, "segments": segments(G),
+           "agents": agent_status()}
     json.dump(out, open(J("overseer/audit-latest.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
