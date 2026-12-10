@@ -1,0 +1,223 @@
+{
+ "integrity_failures": [],
+ "games": 466,
+ "standard": {
+  "threshold": "Art. II: 200 games with closing lines; average CLV positive; interval coverage within 3 points of 80%",
+  "closing_lines": "276 / 200",
+  "closing_lines_met": true,
+  "clv": "line moved toward the model 44 of 88 times",
+  "clv_met": false,
+  "coverage": "79.6% of 466 inside the 80% band",
+  "coverage_met": true
+ },
+ "market": {
+  "games_with_close": 276,
+  "mae_model": 3.539,
+  "mae_close": 3.531,
+  "info_beyond_close_slope": 0.072,
+  "info_beyond_close_95ci": [
+   -0.68,
+   0.876
+  ],
+  "line_moves": 88,
+  "moved_toward_model": 44,
+  "ou_vs_close_all": 0.483,
+  "ou_vs_close_by_gap": [
+   {
+    "gap": "0-0.5",
+    "n": 120,
+    "hit": 0.392
+   },
+   {
+    "gap": "0.5-1",
+    "n": 80,
+    "hit": 0.525
+   },
+   {
+    "gap": "1-1.5",
+    "n": 50,
+    "hit": 0.6
+   },
+   {
+    "gap": "1.5-+",
+    "n": 17,
+    "hit": 0.588
+   }
+  ],
+  "model_leans_over_share": 0.786,
+  "overs_vs_close": 0.528
+ },
+ "segments": [
+  {
+   "segment": "temperature",
+   "groups": [
+    {
+     "group": "65-74F",
+     "n": 183,
+     "bias": 0.51,
+     "ci": [
+      -0.208,
+      1.233
+     ]
+    },
+    {
+     "group": "75-84F",
+     "n": 146,
+     "bias": 0.2,
+     "ci": [
+      -0.502,
+      0.905
+     ]
+    },
+    {
+     "group": "85F+",
+     "n": 114,
+     "bias": 0.42,
+     "ci": [
+      -0.331,
+      1.181
+     ]
+    },
+    {
+     "group": "<65F",
+     "n": 23,
+     "bias": -1.82,
+     "ci": [
+      -3.326,
+      -0.27
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "wind",
+   "groups": [
+    {
+     "group": "calm/cross",
+     "n": 309,
+     "bias": 0.37,
+     "ci": [
+      -0.132,
+      0.856
+     ]
+    },
+    {
+     "group": "in 5+",
+     "n": 60,
+     "bias": -0.7,
+     "ci": [
+      -1.846,
+      0.564
+     ]
+    },
+    {
+     "group": "out 5+",
+     "n": 97,
+     "bias": 0.6,
+     "ci": [
+      -0.264,
+      1.525
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "Coors",
+   "groups": [
+    {
+     "group": "Coors",
+     "n": 16,
+     "bias": 0.63,
+     "ci": null
+    },
+    {
+     "group": "elsewhere",
+     "n": 450,
+     "bias": 0.27,
+     "ci": [
+      -0.152,
+      0.68
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "month",
+   "groups": [
+    {
+     "group": "2026-08",
+     "n": 202,
+     "bias": 0.18,
+     "ci": [
+      -0.427,
+      0.784
+     ]
+    },
+    {
+     "group": "2026-09",
+     "n": 264,
+     "bias": 0.35,
+     "ci": [
+      -0.177,
+      0.889
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "pen fatigue (sum)",
+   "groups": [
+    {
+     "group": "high",
+     "n": 13,
+     "bias": -0.07,
+     "ci": null
+    },
+    {
+     "group": "normal",
+     "n": 453,
+     "bias": 0.29,
+     "ci": [
+      -0.126,
+      0.716
+     ]
+    }
+   ]
+  },
+  {
+   "segment": "lineup source",
+   "groups": [
+    {
+     "group": "lineup/lineup",
+     "n": 157,
+     "bias": 0.21,
+     "ci": [
+      -0.463,
+      0.892
+     ]
+    },
+    {
+     "group": "lineup/roster",
+     "n": 1,
+     "bias": -0.82,
+     "ci": null
+    },
+    {
+     "group": "roster/lineup",
+     "n": 1,
+     "bias": -0.74,
+     "ci": null
+    },
+    {
+     "group": "roster/roster",
+     "n": 307,
+     "bias": 0.32,
+     "ci": [
+      -0.198,
+      0.849
+     ]
+    }
+   ]
+  }
+ ]
+}

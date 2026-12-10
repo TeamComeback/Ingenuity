@@ -1,0 +1,38 @@
+{
+ "name": "cold_weather",
+ "hypothesis": "v2.7 runs high below 65F (audit: -1.8 runs, n=23); a learned offset for cold games fixes it.",
+ "source": "Overseer audit 2026-12-10, temperature segment. Found by searching 4 buckets: treat as a lead, not a finding.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.028,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4535,
+ "mae_first_half": [
+  3.6584,
+  3.6584
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2486
+ ],
+ "p_improves": 0.695,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  127,
+  264,
+  0.4811
+ ],
+ "checks": {
+  "better_overall": true,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": false,
+  "changes_ge_5pct": false
+ },
+ "stage1": "REJECT"
+}

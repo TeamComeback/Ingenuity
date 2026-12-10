@@ -1,0 +1,38 @@
+{
+ "name": "wind_in",
+ "hypothesis": "v2.7 under-weights wind blowing in at 5+ mph (audit: -0.7 runs); a learned offset fixes it.",
+ "source": "Overseer audit 2026-12-10, wind segment.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.097,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4536,
+ "mae_first_half": [
+  3.6584,
+  3.6595
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2477
+ ],
+ "p_improves": 0.888,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  128,
+  264,
+  0.4848
+ ],
+ "checks": {
+  "better_overall": true,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": true,
+  "changes_ge_5pct": true
+ },
+ "stage1": "REJECT"
+}

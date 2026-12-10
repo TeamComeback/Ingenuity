@@ -1,0 +1,10 @@
+# Changelog
+
+Every change is entered here: date, agent, what changed, why, and how to undo it (The Standard, Art. III).
+
+## 2026-12-10 — Overseer established (Claude, at the owner's direction)
+- **What:** adds the Ingenuity Overseer: `overseer/CHARTER.md` (standing orders), `overseer/STATE.json` (on/off switch, engine hold, frozen-file hashes), `overseer/ledger.json` (17 ideas with verdicts), the promotion gate `tools/gate.py` with six candidates in `overseer/candidates/`, the audit `tools/overseer_audit.py`, and the `Overseer check` workflow on every pull request. Freezes `data/season-2026/game-snapshots.json` (941 games, 315 closing lines, no stakes) from the 2026-10-13 app backup.
+- **Authority:** the owner granted the Overseer full autonomy on 2026-12-10. It merges its own pull requests once CI passes. Engine changes still need the two-stage gate and stay on hold until the 2027 season is confirmed.
+- **Corrections:** (1) "0 closing lines captured" was wrong. 315 were captured from Aug 13, 276 of them in the regular season on v2.7. (2) PR #5 cited `graded-intervals.json` and `backtest_intervals.py`, neither of which was committed. The script is rebuilt on committed data (80.1% coverage on 487 games, same verdict) and `backtest-intervals.json` is regenerated.
+- **Engine:** untouched. `index.html` is not modified.
+- **Undo:** revert this pull request. To pause without reverting, set `enabled: false` in `overseer/STATE.json`.
