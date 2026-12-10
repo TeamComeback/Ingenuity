@@ -1,0 +1,38 @@
+{
+ "name": "coors_to_market",
+ "hypothesis": "The model is not trusted at Coors; at Coors, defer to the posted total the projection was run against.",
+ "source": "Owner's note: 'explicitly not trusted at Coors Field'.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.034,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4648,
+ "mae_first_half": [
+  3.6584,
+  3.6731
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2565
+ ],
+ "p_improves": 0.118,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  126,
+  258,
+  0.4884
+ ],
+ "checks": {
+  "better_overall": false,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": true,
+  "changes_ge_5pct": false
+ },
+ "stage1": "REJECT"
+}

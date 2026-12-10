@@ -1,0 +1,25 @@
+name: Overseer check
+
+# Blocks any change, by any agent or person, that cites a file it didn't commit,
+# claims a result that doesn't reproduce, edits frozen data, or carries a secret.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    # HQ halt (The Standard, Art. I): skip while the HQ_HALT variable is "true".
+    if: ${{ vars.HQ_HALT != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Integrity and reproducibility
+        run: python3 tools/overseer_audit.py --check

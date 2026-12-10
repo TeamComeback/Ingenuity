@@ -1,0 +1,175 @@
+{
+ "_statuses": {
+  "accepted": "worth doing; scheduled",
+  "in-progress": "being built",
+  "done": "shipped or resolved",
+  "shadow": "passed Stage 1; runs beside the live model in 2027 until Stage 2 decides",
+  "parked": "promising but not proven; re-test when new data arrives",
+  "rejected": "failed the gate or the evidence; reopen only with NEW evidence",
+  "owner-decision": "the Overseer will not decide this; the owner must"
+ },
+ "ideas": [
+  {
+   "id": "I-001",
+   "title": "Headless daily pipeline: Actions runs the v2.7 engine on every game, captures opening/closing totals, grades finals, and commits the ledger",
+   "status": "accepted",
+   "source": "Overseer 2026-12-10",
+   "opened": "2026-12-10",
+   "evidence": "Today the Overseer sees live games only through manual app backups. Stage 2 of the gate (150 live games with closes) is impossible without a steady feed. Requires extracting the engine from index.html with byte-identical outputs on fixed seeds (refactor, not a maths change) and an odds key in Actions Secrets (owner).",
+   "next": "Build by 2027-03-01. Step 1: extract engine to engine.js and prove identical outputs on the 466 snapshot games."
+  },
+  {
+   "id": "I-002",
+   "title": "Pre-registered 2027 test: v2.7 leans of 1+ run against the CLOSING total",
+   "status": "shadow",
+   "source": "Overseer audit 2026-12-10",
+   "opened": "2026-12-10",
+   "evidence": "2026: gap 1-1.5 hit 60.0% (n=50), 1.5+ hit 58.8% (n=17); gap under 0.5 hit 39.2% (n=120). Found by slicing, so not evidence yet.",
+   "next": "Pass if >= 52.4% over >= 150 qualifying 2027 games. Fail closes the idea for good."
+  },
+  {
+   "id": "I-003",
+   "title": "CALIBRATION_OFFSET (running mean-error correction)",
+   "status": "rejected",
+   "source": "Owner's offseason plan; HQ PR #3",
+   "opened": "2026-11-09",
+   "evidence": "HQ: MAE 3.41 -> 3.42 on 489 games. Overseer replay (466 games, walk-forward): MAE 3.459 -> 3.470, P(better) 0.17.",
+   "next": null
+  },
+  {
+   "id": "I-004",
+   "title": "Narrower 80% band",
+   "status": "rejected",
+   "source": "HQ PR #5",
+   "opened": "2026-11-09",
+   "evidence": "v2.7 band covers 80.1% of 487 games (rebuilt from committed data). Already calibrated.",
+   "next": null
+  },
+  {
+   "id": "I-005",
+   "title": "Hot-weather offset (85F+)",
+   "status": "rejected",
+   "source": "Owner note, Jul 2026: low bias on hot slates",
+   "opened": "2026-12-10",
+   "evidence": "85F+ bias +0.42 runs, 95% CI -0.33 to +1.18 (n=114). Gate: MAE worse, P(better) 0.29. The July observation did not survive the full season.",
+   "next": null
+  },
+  {
+   "id": "I-006",
+   "title": "Cold-weather offset (<65F)",
+   "status": "parked",
+   "source": "Overseer audit",
+   "opened": "2026-12-10",
+   "evidence": "Bias -1.82 runs, CI -3.33 to -0.27, but n=23 and found by searching 4 buckets. Gate: MAE 3.459 -> 3.454, P(better) 0.70, touches 3% of games.",
+   "next": "Re-test after 40+ cold games in 2027 (April and late September)."
+  },
+  {
+   "id": "I-007",
+   "title": "Wind blowing in 5+ mph offset",
+   "status": "parked",
+   "source": "Overseer audit",
+   "opened": "2026-12-10",
+   "evidence": "Bias -0.70 (n=60). Gate: MAE 3.459 -> 3.454, P(better) 0.888 (bar 0.90). Closest to passing.",
+   "next": "Re-run the gate on 2026 + 2027 games combined at the first in-season review with 30+ new wind-in games."
+  },
+  {
+   "id": "I-008",
+   "title": "Defer to the market at Coors",
+   "status": "rejected",
+   "source": "Owner note: model not trusted at Coors",
+   "opened": "2026-12-10",
+   "evidence": "Coors bias +0.63 (n=16). Gate: MAE worse, P(better) 0.12. Too few games to justify special handling either way.",
+   "next": null
+  },
+  {
+   "id": "I-009",
+   "title": "Blend v2.7 with the posted total",
+   "status": "rejected",
+   "source": "Forecasting practice",
+   "opened": "2026-12-10",
+   "evidence": "Gate: MAE 3.459 -> 3.450, P(better) 0.755; O/U vs close unchanged. The learned weight stays near the model, so the market adds little on these games.",
+   "next": null
+  },
+  {
+   "id": "I-010",
+   "title": "Correct the record: closing lines captured",
+   "status": "done",
+   "source": "Overseer audit",
+   "opened": "2026-12-10",
+   "evidence": "Frozen set and HQ reports said 0. The app captured 315 v2.7 closes (Aug 13 onward, 1-90 min before first pitch, median 44). Standard Art. II count is 276/200 regular-season. Frozen in data/season-2026/game-snapshots.json.",
+   "next": null
+  },
+  {
+   "id": "I-011",
+   "title": "Restore the missing interval backtest inputs",
+   "status": "done",
+   "source": "Overseer integrity check",
+   "opened": "2026-12-10",
+   "evidence": "PR #5 cited data/season-2026/graded-intervals.json and tools/backtest_intervals.py; neither was committed. Rebuilt the script on committed data: 80.1% coverage on 487 games, same verdict.",
+   "next": null
+  },
+  {
+   "id": "I-012",
+   "title": "Handedness splits in the engine",
+   "status": "done",
+   "source": "Owner: highest-value missing input (Jul 2026)",
+   "opened": "2026-12-10",
+   "evidence": "Present: splitsFor() feeds offVsL/offVsR by opposing starter hand (index.html). Value not yet measured separately.",
+   "next": null
+  },
+  {
+   "id": "I-013",
+   "title": "Automate 14-day starters, bullpen fatigue and injured list refreshes",
+   "status": "accepted",
+   "source": "Owner question 2026-10-22",
+   "opened": "2026-12-10",
+   "evidence": "These three still need a button press; fatigue must be same-day. Folds into I-001.",
+   "next": "Before Opening Day 2027."
+  },
+  {
+   "id": "I-014",
+   "title": "Fix the app's 'Sync MLB rosters' currentTeam gap",
+   "status": "accepted",
+   "source": "Stats automation work, Oct 2026",
+   "opened": "2026-12-10",
+   "evidence": "MLB sports/1/players lacks currentTeam for most players in the offseason; fetch_stats.py already routes via 40-man rosters. The app should do the same.",
+   "next": "Repair PR before March 1."
+  },
+  {
+   "id": "I-015",
+   "title": "BET_HISTORY (personal stakes and results) is embedded in the public index.html",
+   "status": "owner-decision",
+   "source": "Overseer integrity review",
+   "opened": "2026-12-10",
+   "evidence": "The repo is public. The Overseer does not move or delete owner records without instruction.",
+   "next": "Owner: keep, or move to a private store."
+  },
+  {
+   "id": "I-016",
+   "title": "HQ_HALT global stop in this repo's workflows",
+   "status": "owner-decision",
+   "source": "HQ PR #7",
+   "opened": "2026-12-10",
+   "evidence": "Open since 2026-11-29. The Overseer honours HQ_HALT from day one regardless.",
+   "next": "Owner: merge PR #7."
+  },
+  {
+   "id": "I-017",
+   "title": "Information beyond the close: does v2.7 know anything the market doesn't?",
+   "status": "accepted",
+   "source": "Overseer mission",
+   "opened": "2026-12-10",
+   "evidence": "2026: MAE 3.539 model vs 3.531 close (276 games). Slope of (final-close) on (model-close) 0.07, 95% CI -0.68 to +0.88: no detectable edge. Line moved toward the model 44 of 88 times.",
+   "next": "This is the scoreboard. Every review reports it; it is the number that has to move."
+  },
+  {
+   "id": "I-018",
+   "title": "Project after confirmed lineups, not on morning roster guesses",
+   "status": "accepted",
+   "source": "Overseer audit 2026-12-10",
+   "opened": "2026-12-10",
+   "evidence": "307 of 466 v2.7 projections used roster guesses for both sides. Against the close: lineup-confirmed games had model error 3.436 vs close 3.444 (n=108); roster-guess games 3.605 vs 3.586 (n=168). Small and unproven, but the right direction, and the cheapest edge: the close already knows the lineups.",
+   "next": "Make the I-001 pipeline re-project each game when both lineups post, and record both projections so 2027 measures the difference directly."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "market_blend",
+ "hypothesis": "Blending v2.7 with the posted total it was run against (weight learned from earlier games) beats either alone.",
+ "source": "Standard forecasting practice: markets aggregate information a component model lacks.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.843,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.45,
+ "mae_first_half": [
+  3.6584,
+  3.6543
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2457
+ ],
+ "p_improves": 0.755,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  128,
+  264,
+  0.4848
+ ],
+ "checks": {
+  "better_overall": true,
+  "better_both_halves": true,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": true,
+  "changes_ge_5pct": true
+ },
+ "stage1": "REJECT"
+}

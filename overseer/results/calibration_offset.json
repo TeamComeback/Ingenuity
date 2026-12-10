@@ -1,0 +1,38 @@
+{
+ "name": "calibration_offset",
+ "hypothesis": "v2.7 ran ~0.25 runs low in 2026; adding the running mean error of earlier games fixes the bias.",
+ "source": "Owner's planned offseason calibration change; HQ backtest PR #3 (rejected there).",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.878,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4697,
+ "mae_first_half": [
+  3.6584,
+  3.6641
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2753
+ ],
+ "p_improves": 0.169,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  135,
+  265,
+  0.5094
+ ],
+ "checks": {
+  "better_overall": false,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": true,
+  "changes_ge_5pct": true
+ },
+ "stage1": "REJECT"
+}
