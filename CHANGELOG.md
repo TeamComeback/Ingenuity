@@ -2,6 +2,13 @@
 
 Every change is entered here: date, agent, what changed, why, and how to undo it (The Standard, Art. III).
 
+## 2026-12-10 — Betting history made private (Claude, at the owner's direction)
+- **What:** removes the personal betting history (`BET_HISTORY`, 2,695 rows), the seed bets, and personal dollar figures in notes from `index.html`. The app now reads the history from the device's own storage before the first render, and never overwrites that copy with an empty list. With no history stored, the History tab says so instead of failing.
+- **Why:** the repository is public. The owner keeps the history private and uses it for analysis. The private copy lives in the owner's claude.ai project, not in this repo.
+- **Tested** in Chromium: a fresh device renders with no errors; the owner's current device keeps its profile (2,638 settled bets); after restoring the private file the profile matches the old build exactly.
+- **Engine:** untouched (v2.7).
+- **Undo:** revert this pull request.
+
 ## 2026-12-10 — Overseer established (Claude, at the owner's direction)
 - **What:** adds the Ingenuity Overseer: `overseer/CHARTER.md` (standing orders), `overseer/STATE.json` (on/off switch, engine hold, frozen-file hashes), `overseer/ledger.json` (17 ideas with verdicts), the promotion gate `tools/gate.py` with six candidates in `overseer/candidates/`, the audit `tools/overseer_audit.py`, and the `Overseer check` workflow on every pull request. Freezes `data/season-2026/game-snapshots.json` (941 games, 315 closing lines, no stakes) from the 2026-10-13 app backup.
 - **Authority:** the owner granted the Overseer full autonomy on 2026-12-10. It merges its own pull requests once CI passes. Engine changes still need the two-stage gate and stay on hold until the 2027 season is confirmed.
