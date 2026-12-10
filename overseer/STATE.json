@@ -15,7 +15,11 @@
  "authority": {
   "granted": "2026-12-10",
   "by": "owner",
-  "level": "full autonomy within overseer/CHARTER.md: may merge its own pull requests once CI is green and, for engine changes, Stage 2 has passed"
+  "level": "research-only until the owner says 'Please Build' (owner rule 2026-12-10). The Overseer and every agent propose; nothing is committed, merged or rescheduled without the owner's 'Please Build'.",
+  "history": [
+   "2026-12-10 morning: full autonomy within overseer/CHARTER.md",
+   "2026-12-10 afternoon: owner rule 'nothing is built until I say Please Build' (issue #11)"
+  ]
  },
  "last_run": "2026-12-10",
  "frozen_sha256": {

@@ -35,7 +35,7 @@ No API keys are used or stored. This repository is public; never commit keys.
 
 ## The Overseer
 
-An autonomous agent that reviews Ingenuity every week (daily in season), working to the standing orders in `overseer/CHARTER.md`.
+An agent that reviews Ingenuity every week (daily in season), working to the standing orders in `overseer/CHARTER.md`. **Owner rule (2026-12-10): nothing is built until the owner says "Please Build."** The Overseer and its agents research, test and propose. They don't commit or merge.
 
 - **Scoreboard:** does v2.7 know anything the closing total doesn't? `python3 tools/overseer_audit.py`
 - **Gate:** every idea becomes a file in `overseer/candidates/` and must pass `python3 tools/gate.py --all` on the 2026 replay, then in shadow on live 2027 games, before it reaches the engine. Results are in `overseer/results/`.
