@@ -138,11 +138,11 @@
   {
    "id": "I-015",
    "title": "BET_HISTORY (personal stakes and results) is embedded in the public index.html",
-   "status": "owner-decision",
+   "status": "done",
    "source": "Overseer integrity review",
    "opened": "2026-12-10",
-   "evidence": "The repo is public. The Overseer does not move or delete owner records without instruction.",
-   "next": "Owner: keep, or move to a private store."
+   "evidence": "Owner chose private (2026-12-10). BET_HISTORY (2,695 rows), SEED_BETS and dollar figures in notes removed from index.html; the app now reads history from device storage (IndexedDB) before first render. Tested: fresh device renders with no errors; the owner's current device keeps its profile (2,638 settled); after restoring the private file the profile matches the old build exactly (2,693 settled). Private copy kept in the owner's claude.ai project 'Baseball Analysis' for analysis.",
+   "next": "Owner decision: earlier commits in this public repo still contain the old file. Removing them needs a history rewrite and GitHub Support, or a fresh repo. See I-019."
   },
   {
    "id": "I-016",
@@ -170,6 +170,15 @@
    "opened": "2026-12-10",
    "evidence": "307 of 466 v2.7 projections used roster guesses for both sides. Against the close: lineup-confirmed games had model error 3.436 vs close 3.444 (n=108); roster-guess games 3.605 vs 3.586 (n=168). Small and unproven, but the right direction, and the cheapest edge: the close already knows the lineups.",
    "next": "Make the I-001 pipeline re-project each game when both lineups post, and record both projections so 2027 measures the difference directly."
+  },
+  {
+   "id": "I-019",
+   "title": "Old copies of the betting history remain in this public repo's git history",
+   "status": "owner-decision",
+   "source": "Overseer, 2026-12-10",
+   "opened": "2026-12-10",
+   "evidence": "Removing BET_HISTORY from index.html stops publishing it on the live site and in the current file, but every earlier commit still contains it. A force-push rewrite breaks every clone and open branch, and GitHub keeps pull-request refs until Support purges them. The clean options are a fresh public repo started from today's tree, or accepting what is already published.",
+   "next": "Owner: leave as is, or start fresh."
   }
  ]
 }
