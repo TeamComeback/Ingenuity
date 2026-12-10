@@ -31,4 +31,16 @@ No API keys are used or stored. This repository is public; never commit keys.
 ## 2026 offseason backtest (frozen Nov 9, 2026)
 `data/season-2026/graded-games.json` is the read-only 2026 graded-games snapshot (701 graded, 489 on v2.7). `python3 tools/backtest_calibration.py data/season-2026/graded-games.json` compares baseline v2.7 with a CALIBRATION_OFFSET correction. Result (`backtest-calibration.json`): **rejected**. The offset removes the +0.23 bias, but totals error and O/U hit rate get slightly worse, and the bias is within noise. 0 closing lines were captured, so closing-line value can't be measured yet.
 
-`data/season-2026/graded-intervals.json` holds each game's model total, 80% band (p10, p90) and final score from the same backup (573 games, 489 on v2.7). `python3 tools/backtest_intervals.py data/season-2026/graded-intervals.json` tests whether a narrower variant ("v2.7-narrow", the band rescaled around the model total, v2.7 itself untouched) would sit closer to the 80% target. Result (`backtest-intervals.json`): **not needed**. v2.7's band covers **80.2%** of its 489 games (target 80%, mean width 9.9 runs), so it is already calibrated; the 82% that prompted the test did not reproduce on the games that carry a recorded band. Fitting the rescale on games before 2026-09-15 pushed it wider, not narrower (1.2x), and on the later games v2.7 covered 85.8%, so the gap is sample noise, not a systematic bias. v2.7 stays the published model.
+`python3 tools/backtest_intervals.py data/season-2026/game-snapshots.json` tests whether a narrower 80% band ("v2.7-narrow", rescaled around the model total; v2.7 untouched) would sit closer to target. Result (`data/season-2026/backtest-intervals.json`): **not needed**. v2.7's band covers **80.1%** of its 487 games (mean width 9.9 runs). A rescale fit on games before 2026-09-15 came out wider (1.2x), and v2.7 covered 85.6% of the later games, so the gap is noise. *The first version of this test (PR #5) read a file that was never committed; the Overseer rebuilt it on committed data on 2026-12-10 with the same verdict.*
+
+## The Overseer
+
+An autonomous agent that reviews Ingenuity every week (daily in season), working to the standing orders in `overseer/CHARTER.md`.
+
+- **Scoreboard:** does v2.7 know anything the closing total doesn't? `python3 tools/overseer_audit.py`
+- **Gate:** every idea becomes a file in `overseer/candidates/` and must pass `python3 tools/gate.py --all` on the 2026 replay, then in shadow on live 2027 games, before it reaches the engine. Results are in `overseer/results/`.
+- **Ledger:** every idea and its verdict, with the evidence, is in `overseer/ledger.json`. Reviews go in `overseer/reports/`.
+- **Enforcement:** the `Overseer check` workflow fails any pull request that cites a missing file, claims a result that doesn't reproduce, edits frozen data, or contains a secret.
+- **Stop it:** set `enabled` to `false` in `overseer/STATE.json`, or set the `HQ_HALT` Actions variable to `true`.
+
+`data/season-2026/game-snapshots.json` is the frozen per-game record: inputs, weather, opening, last-seen and closing totals and prices, projections, finals. It has no stakes. It includes **315 closing lines** captured 1–90 minutes before first pitch.

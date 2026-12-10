@@ -1,32 +1,34 @@
 {
- "games": 489,
+ "games": 487,
  "first": "2026-08-13",
- "last": "2026-10-14",
+ "last": "2026-10-12",
  "target": 0.8,
+ "source": "data/season-2026/game-snapshots.json (rebuilt 2026-12-10; replaces the uncommitted graded-intervals.json run)",
  "v2.7_all": {
-  "n": 489,
-  "coverage": 0.8016,
-  "mean_width": 9.9
+  "n": 487,
+  "coverage": 0.8008,
+  "mean_width": 9.91
  },
  "narrow_all_in_sample": {
   "k": 1.0,
-  "n": 489,
-  "coverage": 0.8016,
-  "mean_width": 9.9
+  "n": 487,
+  "coverage": 0.8008,
+  "mean_width": 9.91
  },
  "split": {
   "date": "2026-09-15",
   "train_n": 327,
   "k_fit_on_train": 1.2,
   "v2.7_test": {
-   "n": 162,
-   "coverage": 0.858,
-   "mean_width": 9.87
+   "n": 160,
+   "coverage": 0.8562,
+   "mean_width": 9.89
   },
   "narrow_test": {
-   "n": 162,
-   "coverage": 0.8765,
-   "mean_width": 11.84
+   "n": 160,
+   "coverage": 0.875,
+   "mean_width": 11.86
   }
- }
+ },
+ "verdict": "not needed: v2.7's band is calibrated"
 }

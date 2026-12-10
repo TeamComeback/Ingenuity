@@ -1,0 +1,46 @@
+{
+ "enabled": true,
+ "paused_reason": null,
+ "_how_to_pause": "Set enabled to false (any Claude session can do it on the owner's word), or set the HQ_HALT Actions variable to true. Either stops every Overseer run.",
+ "mode": "offseason-weekly",
+ "_modes": {
+  "offseason-weekly": "one full review a week",
+  "in-season-daily": "a review every morning from Opening Day"
+ },
+ "engine_hold": {
+  "active": true,
+  "rule": "No change to the v2.7 engine or its simulation maths merges until the 2027 season is confirmed (no lockout). Owner rule, Oct 2026.",
+  "lift_when": "MLB and the MLBPA have a signed agreement and Opening Day 2027 is on the schedule. Lifting it is logged in CHANGELOG.md."
+ },
+ "authority": {
+  "granted": "2026-12-10",
+  "by": "owner",
+  "level": "full autonomy within overseer/CHARTER.md: may merge its own pull requests once CI is green and, for engine changes, Stage 2 has passed"
+ },
+ "last_run": "2026-12-10",
+ "frozen_sha256": {
+  "data/season-2026/graded-games.json": "545dd8b4dc2d016c8e38bc635eb022e05957f5aff53a51f5ab12c0ed9ed4f444",
+  "data/season-2026/game-snapshots.json": "273ce3b36acf288da532427c874cba2c1901d800d8514cfba46a2b201956a489"
+ },
+ "reproduce": [
+  {
+   "script": "tools/backtest_calibration.py",
+   "args": [
+    "data/season-2026/graded-games.json"
+   ],
+   "result": "data/season-2026/backtest-calibration.json",
+   "stdout_json": true
+  },
+  {
+   "script": "tools/backtest_intervals.py",
+   "args": [
+    "data/season-2026/game-snapshots.json"
+   ],
+   "result": "data/season-2026/backtest-intervals.json",
+   "stdout_json": true
+  },
+  {
+   "gate": true
+  }
+ ]
+}
