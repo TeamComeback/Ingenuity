@@ -28,8 +28,8 @@ Full mandates, inputs, outputs, cadence and how each is judged: `overseer/agents
 1. **An agent** files a finding with its evidence.
 2. **The Skeptic** attacks it and files a hold or a clear.
 3. **The Overseer** turns cleared ideas into a gate candidate (`overseer/candidates/`) and runs Stage 1.
-4. Pass → **shadow** on live 2027 games, graded by **the Auditor**.
-5. After ≥ 150 graded games with closes, **the Overseer** promotes or rejects. Engine changes wait for the engine hold to lift.
+4. Pass, and the owner says "Please Build" → **shadow** on live 2027 games, graded by **the Auditor**.
+5. After ≥ 150 graded games with closes, **the Overseer** recommends promotion or rejection, and promotion is built on the owner's "Please Build". Engine changes wait for the engine hold to lift.
 
 Evidence settles disagreements, never rank. The Overseer can overrule an agent only with numbers, and logs why.
 
@@ -42,14 +42,14 @@ Evidence settles disagreements, never rank. The Overseer can overrule an agent o
 - **Frozen data is never edited.** Freeze new data under a new dated name.
 - **Paper only.** No agent places, sizes or recommends a real bet.
 - **Stop** when `HQ_HALT` is `true` or `overseer/STATE.json` has `enabled: false`.
-- **Scope.** An agent may merge a pull request that only adds its own report files, once the Overseer check passes. Anything else (code, data, candidates) goes through a pull request the Overseer reviews and merges.
+- **Nothing is built without the owner's "Please Build."** No agent commits, pushes, opens pull requests or merges, its own reports included. Reports go to the owner's project. Every proposed change goes in a **"Ready to build — awaiting 'Please Build'"** section with its evidence and the files it would touch.
 
 ## A run
 ```
 python3 tools/agents.py brief <role>               # what you need: mandate, your ledger items, scoreboard, last reports
 # ... do the work ...
-python3 tools/agents.py save <role> report.json    # checks it, files overseer/agents/<role>.json + history
-# commit on a branch, open a PR; the Overseer check validates it again
+python3 tools/agents.py save <role> report.json    # checks it locally; do not commit the result
+# write the report to the owner's project, with a "Ready to build — awaiting 'Please Build'" section
 ```
 
 ## Report format

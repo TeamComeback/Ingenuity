@@ -121,7 +121,7 @@ def cmd_save(role, path):
     for dest in (J("overseer/agents", f"{role}.json"), J("overseer/agents/history", role, f"{stamp}.json")):
         json.dump(rep, open(dest, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"filed overseer/agents/{role}.json and history/{role}/{stamp}.json "
-          f"({len(rep.get('findings', []))} findings, status {rep['status']}). Commit them through a pull request.")
+          f"({len(rep.get('findings', []))} findings, status {rep['status']}). Nothing is built without the owner's 'Please Build': put this report in the owner's project, do not commit it.")
 
 
 def check():

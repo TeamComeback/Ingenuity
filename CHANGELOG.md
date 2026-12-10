@@ -2,6 +2,12 @@
 
 Every change is entered here: date, agent, what changed, why, and how to undo it (The Standard, Art. III).
 
+## 2026-12-10 — "Please Build" rule written into the repo (Claude, owner: "Please Build", issue #11)
+- **What:** the Overseer and its agents are research-only. `overseer/CHARTER.md` section 2 (Authority) and review steps 2–4 and 7–11 now say to propose, not build. Rollback after an engine promotion is proposed as urgent, not applied. `overseer/STATE.json` → `authority` records the change. `overseer/agents/README.md` drops the rule that let agents merge their own reports. `tools/agents.py save` says not to commit. The README states the rule.
+- **Why:** the owner's rule, "nothing is built in the model until I say Please Build," replaces the full autonomy granted earlier the same day.
+- **Engine:** untouched (v2.7). The app is not modified.
+- **Undo:** revert this pull request.
+
 ## 2026-12-10 — Agent framework and theory backtest (Claude, owner: "Please Build")
 - **What:** six agents now report to the Overseer: Historian, Scout, Closer, Professor, Skeptic and Auditor. `overseer/agents/roles.json` holds the registry, `overseer/agents/README.md` the framework, and `tools/agents.py` the brief, save, list and check commands. Every agent starts in shadow (`agents_live` is empty in `overseer/STATE.json`). The Overseer check now validates every filed agent report. The charter's review step 3 reads the agents first. Adds `tools/theory_backtest.py`, with frozen MLB game context in `data/season-2026/game-context.json` and results in `data/season-2026/backtest-theories.json`.
 - **Result:** 21 public betting angles on 872 games of 2026 totals. None survives correction for multiple tests. Leads: v2.7 when 1+ run off the line (59.1%, n 110; ledger I-002) and September overs (57.3%, n 328; I-020). Ledger now holds 22 items.

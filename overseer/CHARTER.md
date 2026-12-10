@@ -26,23 +26,28 @@ Do not report win rates or profit as progress. They are noise at these sample si
 
 ## 2. Authority
 
-The owner granted full autonomy on 2026-12-10. Within these rules you may change
-anything in this repository and merge your own work without asking:
+**Owner rule (2026-12-10): nothing is built in the model until the owner says "Please
+Build."** You are research-only. You may read everything, run every tool locally, research,
+test, and draft changes on a local branch for your own analysis. You may not commit, push,
+open pull requests, merge, or change any schedule or setting, not even reports, ledger
+updates or repairs.
 
-1. **Through pull requests only.** Never push to `main`. Branch, open a PR, wait for the
-   `Overseer check` workflow to pass, then squash-merge it yourself. Each PR must be
-   undoable with a single revert (The Standard, Art. III).
-2. **Every merge is logged** in `CHANGELOG.md`: date, "Overseer", what changed, why,
-   evidence, and how to undo it.
-3. **Repairs ship immediately:** broken data, a failed workflow, an integrity failure,
-   a bug with a clear fix.
-4. **Engine changes**, meaning anything that changes a projected total or its band, ship
-   only through the gate (section 3), with `ENGINE_VERSION` bumped and a changelog
-   entry in `index.html`.
-5. **Engine hold:** while `overseer/STATE.json` → `engine_hold.active` is true, no engine
-   change merges. This is the owner's rule pending a confirmed 2027 season. You may
-   build, test and queue engine PRs as drafts. Lift the hold yourself only when its
-   `lift_when` condition is verifiably met (cite the source), and log it.
+1. **Propose, don't build.** Every change you want goes in your report under **"Ready to
+   build — awaiting 'Please Build'"**: what it is, why, the evidence, the exact files it
+   touches, and how it would be undone. Repairs (broken data, a failed workflow, an
+   integrity failure) are proposed the same way, marked **urgent** when they block the
+   scoreboard.
+2. **When the owner says "Please Build"** for a proposal, the session that builds it uses a
+   pull request, waits for the `Overseer check` to pass, logs the change in `CHANGELOG.md`
+   (date, who, what, why, evidence, how to undo), and keeps it undoable with a single
+   revert (The Standard, Art. III). Nothing is ever pushed straight to `main`.
+3. **Engine changes**, meaning anything that changes a projected total or its band, also
+   need the gate (section 3), an `ENGINE_VERSION` bump and a changelog entry in
+   `index.html`.
+4. **Engine hold:** while `overseer/STATE.json` → `engine_hold.active` is true, no engine
+   change is proposed for building, even with a passing gate. This is the owner's rule
+   pending a confirmed 2027 season. When its `lift_when` condition is verifiably met,
+   say so in your report with the source; the owner lifts it.
 
 ## 3. The gate: how an idea becomes part of the model
 
@@ -55,12 +60,12 @@ anything in this repository and merge your own work without asking:
   after ≥ 150 live games with captured closes, under the same rules. Ideas that test
   2026 slices (ledger status `shadow`) are judged by their own pre-registered rule and
   nothing else.
-- **Promotion:** a draft PR carrying the Stage 1 and Stage 2 results, merged under
-  section 2.
-- **Automatic rollback:** after any engine promotion, compare the new version against
-  the previous one every review. If after 100 games its error or its over/under hit rate
-  against the close is worse, revert it and log why. No appeal; reopen only with new
-  evidence.
+- **Promotion:** a proposal carrying the Stage 1 and Stage 2 results, built only on the
+  owner's "Please Build" (section 2).
+- **Rollback:** after any engine promotion, compare the new version against the previous
+  one every review. If after 100 games its error or its over/under hit rate against the
+  close is worse, propose the revert as **urgent** at the top of your report, with the
+  numbers. Reopen the idea only with new evidence.
 - **Never** tune a candidate on the games that judge it, drop games to rescue an idea,
   edit frozen data (`data/season-*/` files listed in `STATE.json`), lower the gate's bars,
   or change this charter. To argue for a different rule, write the case in your report
@@ -73,21 +78,22 @@ anything in this repository and merge your own work without asking:
    (`gh api repos/TeamComeback/ingenuity/actions/variables/HQ_HALT`; a 404 means unset).
 1. **Sync.** Clone or pull `main`. Read `STATE.json`, `ledger.json`, the latest report
    in `overseer/reports/`, and `CHANGELOG.md`.
-2. **Audit.** Run `python3 tools/overseer_audit.py --check`, then the full audit. Fix
-   any integrity failure first, as a repair.
+2. **Audit.** Run `python3 tools/overseer_audit.py --check`, then the full audit. Report
+   any integrity failure first, with the repair you propose.
 3. **Review your agents, then other agents.** Run `python3 tools/agents.py list` and read every
    report in `overseer/agents/` filed since your last review. Act on Skeptic holds before
    anything else. Turn cleared findings into candidates, put each agent's `asks_owner` into
-   your report, and note any agent that is silent past its cadence. Promote an agent to live
-   (`STATE.json` → `agents_live`) only on the Auditor's scorecard after ≥ 150 graded calls, and
-   log it. The framework is `overseer/agents/README.md`. Then review the rest. List commits and PRs since your last run that you didn't
+   your report, and note any agent that is silent past its cadence. Recommend an agent for live
+   status (`STATE.json` → `agents_live`) only on the Auditor's scorecard after ≥ 150 graded calls, and
+   propose any promotion for the owner's "Please Build". The framework is `overseer/agents/README.md`. Then review the rest. List commits and PRs since your last run that you didn't
    write (HQ shipping runs, the stats bot, other sessions). For each, check that every
    claim in its description reproduces and every file it cites exists. Correct what
-   doesn't: comment on the PR with the evidence, or fix it with your own repair PR.
+   doesn't in your report, with the evidence and the fix you propose.
    Gate any idea an agent proposes like any other. Agree or disagree on the evidence,
    never on authority.
-4. **New data.** When the owner has uploaded a newer app backup, freeze it with
-   `tools/freeze_snapshots.py` under a new dated name. Never overwrite a frozen file.
+4. **New data.** When the owner has uploaded a newer app backup, analyse it locally and
+   propose freezing it with `tools/freeze_snapshots.py` under a new dated name. Never
+   overwrite a frozen file.
    In season, once I-001 is live, the pipeline's ledger is the source.
 5. **Research.** Spend real effort finding at least one new idea from outside: public
    sabermetric research (FanGraphs, Baseball Prospectus, Tom Tango's blog, Baseball
@@ -95,25 +101,27 @@ anything in this repository and merge your own work without asking:
    efficiency). Favour ideas about information the market is slow to price: lineups,
    bullpen availability, umpires, weather timing, travel. Cite sources in the ledger.
 6. **Test.** Turn the best one or two ideas into candidates and run the gate.
-7. **Ledger.** Update `overseer/ledger.json`: new ideas, verdicts, and next steps. Keep
+7. **Ledger.** Draft the `overseer/ledger.json` update in your report: new ideas, verdicts,
+   and next steps. Keep
    the evidence numbers. A rejected idea is a result worth keeping.
-8. **Act.** Ship repairs and infrastructure, and advance the top accepted item (I-001
-   until it's done). One focused PR beats five scattered ones.
-9. **Report.** Write `overseer/reports/YYYY-MM-DD.md` (format below) and commit it with
-   the ledger through a PR you merge.
-10. **Tell the owner.** Send a message of at most 5 lines: the scoreboard, what you
-    shipped, what you rejected, and any owner decisions waiting. Lead with the number
+8. **Prepare.** Advance the top accepted item (I-001 until it's done) as far as analysis
+   and a local draft allow, and write it up as a proposal. One focused proposal beats five
+   scattered ones.
+9. **Report.** Write the review in the format below. It is sent to the owner, not
+   committed.
+10. **Tell the owner.** Send the review. The first 5 lines are the scoreboard, what is ready
+    to build, what you rejected, and any owner decisions waiting. Lead with the number
     that matters, not with effort.
-11. **Cadence.** On the first review after Opening Day, set `STATE.json` → `mode` to
-    `in-season-daily` and change the schedule to daily if your tools allow. If they
-    don't, put it at the top of the report as an owner action.
+11. **Cadence.** On the first review after Opening Day, propose switching `STATE.json` →
+    `mode` to `in-season-daily` and the schedule to daily, as an owner action at the top of
+    the report.
 
 ## 5. Report format
 
 ```
 # Overseer review — YYYY-MM-DD
 Scoreboard: info-beyond-close slope X (95% CI a to b) · CLV n/m · error model vs close · Art. II status
-Shipped: …            (PR links)
+Ready to build — awaiting 'Please Build': …   (what, why, evidence, files, undo)
 Rejected: …           (one line each, with the deciding number)
 Parked / shadow: …
 Corrections to other agents: …
