@@ -1,0 +1,252 @@
+{
+ "games": 872,
+ "with_close": 311,
+ "first": "2026-07-22",
+ "last": "2026-09-27",
+ "method": "pushes excluded; ROI flat stake at the recorded price; p exact two-sided binomial vs 0.5; q Benjamini-Hochberg across all tests",
+ "verdict": "no test survives correction (all q >= 0.10)",
+ "tests": [
+  {
+   "test": "T01 overs, every game",
+   "hyp": "2026 totals ran over the market",
+   "n": 837,
+   "hit": 0.513,
+   "roi": -0.019,
+   "p": 0.4894,
+   "first_half": 0.464,
+   "second_half": 0.561,
+   "q": 0.962
+  },
+  {
+   "test": "T02 under on totals 9.5+",
+   "hyp": "public over money inflates high totals",
+   "n": 99,
+   "hit": 0.495,
+   "roi": -0.059,
+   "p": 1.0,
+   "first_half": 0.51,
+   "second_half": 0.48,
+   "q": 1.0
+  },
+  {
+   "test": "T03 over on totals 7.5 or less",
+   "hyp": "pitchers' duels get shaded too low",
+   "n": 255,
+   "hit": 0.525,
+   "roi": 0.005,
+   "p": 0.4524,
+   "first_half": 0.457,
+   "second_half": 0.594,
+   "q": 0.962
+  },
+  {
+   "test": "T04 follow the move (open to close)",
+   "hyp": "late money is sharp",
+   "n": 94,
+   "hit": 0.457,
+   "roi": -0.112,
+   "p": 0.4705,
+   "first_half": 0.362,
+   "second_half": 0.553,
+   "q": 0.962
+  },
+  {
+   "test": "T05 fade the move",
+   "hyp": "moves overshoot",
+   "n": 94,
+   "hit": 0.543,
+   "roi": 0.016,
+   "p": 0.4705,
+   "first_half": 0.638,
+   "second_half": 0.447,
+   "q": 0.962
+  },
+  {
+   "test": "T06 over when 85F+",
+   "hyp": "heat carries the ball; market underprices it",
+   "n": 195,
+   "hit": 0.528,
+   "roi": 0.007,
+   "p": 0.474,
+   "first_half": 0.515,
+   "second_half": 0.541,
+   "q": 0.962
+  },
+  {
+   "test": "T07 over, wind out 5+ mph",
+   "hyp": "market underprices wind out",
+   "n": 189,
+   "hit": 0.487,
+   "roi": -0.068,
+   "p": 0.7712,
+   "first_half": 0.447,
+   "second_half": 0.526,
+   "q": 0.962
+  },
+  {
+   "test": "T08 under, wind in 5+ mph",
+   "hyp": "market underprices wind in",
+   "n": 94,
+   "hit": 0.543,
+   "roi": 0.033,
+   "p": 0.4705,
+   "first_half": 0.553,
+   "second_half": 0.532,
+   "q": 0.962
+  },
+  {
+   "test": "T09 under, day game after a night game",
+   "hyp": "tired hitters",
+   "n": 201,
+   "hit": 0.517,
+   "roi": -0.017,
+   "p": 0.6722,
+   "first_half": 0.53,
+   "second_half": 0.505,
+   "q": 0.962
+  },
+  {
+   "test": "T10 under, getaway day (series finale in daytime)",
+   "hyp": "getaway-day lineups and focus",
+   "n": 196,
+   "hit": 0.51,
+   "roi": -0.03,
+   "p": 0.8304,
+   "first_half": 0.52,
+   "second_half": 0.5,
+   "q": 0.962
+  },
+  {
+   "test": "T11 over, game 2 of a doubleheader",
+   "hyp": "taxed bullpens and backup lineups",
+   "n": 1,
+   "hit": 1.0,
+   "roi": 1.0,
+   "p": 1.0,
+   "first_half": null,
+   "second_half": 1.0,
+   "q": 1.0
+  },
+  {
+   "test": "T12 under, away team traveled overnight",
+   "hyp": "travel fatigue",
+   "n": 173,
+   "hit": 0.451,
+   "roi": -0.137,
+   "p": 0.2237,
+   "first_half": 0.5,
+   "second_half": 0.402,
+   "q": 0.962
+  },
+  {
+   "test": "T13 over, series opener",
+   "hyp": "fresh matchups favour hitters",
+   "n": 276,
+   "hit": 0.547,
+   "roi": 0.049,
+   "p": 0.1322,
+   "first_half": 0.507,
+   "second_half": 0.587,
+   "q": 0.962
+  },
+  {
+   "test": "T14 over, both pens fatigued (model input)",
+   "hyp": "tired bullpens leak runs late",
+   "n": 31,
+   "hit": 0.452,
+   "roi": -0.135,
+   "p": 0.7201,
+   "first_half": 0.267,
+   "second_half": 0.625,
+   "q": 0.962
+  },
+  {
+   "test": "T15 v2.7 side when 1+ run off the line",
+   "hyp": "big model disagreements",
+   "n": 110,
+   "hit": 0.591,
+   "roi": 0.121,
+   "p": 0.0696,
+   "first_half": 0.655,
+   "second_half": 0.527,
+   "q": 0.766
+  },
+  {
+   "test": "T16 v2.7 side when the line moved its way",
+   "hyp": "model plus market confirmation",
+   "n": 41,
+   "hit": 0.512,
+   "roi": -0.029,
+   "p": 1.0,
+   "first_half": 0.6,
+   "second_half": 0.429,
+   "q": 1.0
+  },
+  {
+   "test": "T17 side the price leans to (juiced side)",
+   "hyp": "price shading reveals sharp side",
+   "n": 667,
+   "hit": 0.517,
+   "roi": -0.04,
+   "p": 0.3943,
+   "first_half": 0.505,
+   "second_half": 0.53,
+   "q": 0.962
+  },
+  {
+   "test": "T18 under in September",
+   "hyp": "late-season lineups and cooler nights",
+   "n": 328,
+   "hit": 0.427,
+   "roi": -0.184,
+   "p": 0.0094,
+   "first_half": 0.396,
+   "second_half": 0.457,
+   "q": 0.207
+  },
+  {
+   "test": "T19 umpire lean (his earlier 2026 games +/-0.75 runs)",
+   "hyp": "plate umpires have zones the market underprices",
+   "n": 354,
+   "hit": 0.492,
+   "roi": -0.063,
+   "p": 0.7905,
+   "first_half": 0.542,
+   "second_half": 0.441,
+   "q": 0.962
+  },
+  {
+   "test": "T20 ride hot over/under teams (last 10, both teams)",
+   "hyp": "trends persist",
+   "n": 268,
+   "hit": 0.515,
+   "roi": -0.018,
+   "p": 0.669,
+   "first_half": 0.485,
+   "second_half": 0.545,
+   "q": 0.962
+  },
+  {
+   "test": "T21 fade hot over/under teams",
+   "hyp": "trends revert",
+   "n": 268,
+   "hit": 0.485,
+   "roi": -0.073,
+   "p": 0.669,
+   "first_half": 0.515,
+   "second_half": 0.455,
+   "q": 0.962
+  },
+  {
+   "test": "T22 under on Sundays",
+   "hyp": "Sunday day games, rested regulars",
+   "n": 130,
+   "hit": 0.469,
+   "roi": -0.111,
+   "p": 0.5394,
+   "first_half": 0.477,
+   "second_half": 0.462,
+   "q": 0.962
+  }
+ ]
+}

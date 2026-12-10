@@ -20,7 +20,8 @@
  "last_run": "2026-12-10",
  "frozen_sha256": {
   "data/season-2026/graded-games.json": "545dd8b4dc2d016c8e38bc635eb022e05957f5aff53a51f5ab12c0ed9ed4f444",
-  "data/season-2026/game-snapshots.json": "273ce3b36acf288da532427c874cba2c1901d800d8514cfba46a2b201956a489"
+  "data/season-2026/game-snapshots.json": "273ce3b36acf288da532427c874cba2c1901d800d8514cfba46a2b201956a489",
+  "data/season-2026/game-context.json": "3d4511b5ce54da7db92048ae853828f875c2a78744c97ab3cdd2af3433c4d9a6"
  },
  "reproduce": [
   {
@@ -40,7 +41,17 @@
    "stdout_json": true
   },
   {
+   "script": "tools/theory_backtest.py",
+   "args": [
+    "--json"
+   ],
+   "result": "data/season-2026/backtest-theories.json",
+   "stdout_json": true
+  },
+  {
    "gate": true
   }
- ]
+ ],
+ "agents_live": [],
+ "_agents_live": "Agents whose calls the Overseer acts on. Empty = every agent in shadow. Changed only by an Overseer promotion on evidence (>= 150 graded calls), logged in CHANGELOG.md."
 }

@@ -75,7 +75,12 @@ anything in this repository and merge your own work without asking:
    in `overseer/reports/`, and `CHANGELOG.md`.
 2. **Audit.** Run `python3 tools/overseer_audit.py --check`, then the full audit. Fix
    any integrity failure first, as a repair.
-3. **Review other agents.** List commits and PRs since your last run that you didn't
+3. **Review your agents, then other agents.** Run `python3 tools/agents.py list` and read every
+   report in `overseer/agents/` filed since your last review. Act on Skeptic holds before
+   anything else. Turn cleared findings into candidates, put each agent's `asks_owner` into
+   your report, and note any agent that is silent past its cadence. Promote an agent to live
+   (`STATE.json` → `agents_live`) only on the Auditor's scorecard after ≥ 150 graded calls, and
+   log it. The framework is `overseer/agents/README.md`. Then review the rest. List commits and PRs since your last run that you didn't
    write (HQ shipping runs, the stats bot, other sessions). For each, check that every
    claim in its description reproduces and every file it cites exists. Correct what
    doesn't: comment on the PR with the evidence, or fix it with your own repair PR.

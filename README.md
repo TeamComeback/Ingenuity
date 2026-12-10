@@ -41,6 +41,8 @@ An autonomous agent that reviews Ingenuity every week (daily in season), working
 - **Gate:** every idea becomes a file in `overseer/candidates/` and must pass `python3 tools/gate.py --all` on the 2026 replay, then in shadow on live 2027 games, before it reaches the engine. Results are in `overseer/results/`.
 - **Ledger:** every idea and its verdict, with the evidence, is in `overseer/ledger.json`. Reviews go in `overseer/reports/`.
 - **Enforcement:** the `Overseer check` workflow fails any pull request that cites a missing file, claims a result that doesn't reproduce, edits frozen data, or contains a secret.
+- **Agents:** six specialists report to it (Historian, Scout, Closer, Professor, Skeptic, Auditor), all in shadow until promoted on evidence. See `overseer/agents/README.md`; run `python3 tools/agents.py list`.
+- **Theory backtest:** `python3 tools/theory_backtest.py` tests 21 public betting angles on 872 games of 2026 totals. None survives correction for multiple tests (`data/season-2026/backtest-theories.json`). Game context is frozen in `data/season-2026/game-context.json`.
 - **Stop it:** set `enabled` to `false` in `overseer/STATE.json`, or set the `HQ_HALT` Actions variable to `true`.
 
 `data/season-2026/game-snapshots.json` is the frozen per-game record: inputs, weather, opening, last-seen and closing totals and prices, projections, finals. It has no stakes. It includes **315 closing lines** captured 1–90 minutes before first pitch.

@@ -1,0 +1,137 @@
+{
+ "_doc": "Registry of the agents that report to the Overseer. Status is 'shadow' (calls logged and graded, nothing acted on) until the Overseer promotes an agent on evidence; promotion is recorded in overseer/STATE.json agents_live and CHANGELOG.md.",
+ "promote_min_graded_calls": 150,
+ "roles": {
+  "historian": {
+   "name": "Historian",
+   "section": 1,
+   "status": "shadow",
+   "mandate": "Owns the past: builds the multi-season archive and mines it for trends and patterns that hold across seasons, not one.",
+   "inputs": [
+    "MLB Stats API (finals, context, umpires; 2015+)",
+    "Baseball Savant",
+    "data/season-2026/*",
+    "a verified historical closing-totals source"
+   ],
+   "outputs": [
+    "data/history/ (new dated frozen files)",
+    "cross-season findings",
+    "trend board: team, park, umpire, month, rest and travel splits against the total"
+   ],
+   "cadence": {
+    "offseason": "weekly deep work",
+    "in_season": "nightly trend refresh"
+   },
+   "judged_on": "findings that survive the Skeptic and the gate; share of its leads that hold out of sample",
+   "first_assignment": "1) Find and verify a historical MLB closing-totals source for 2015-2025. 2) Design the archive schema. 3) Re-test September overs (I-020) and series-opener overs on prior seasons."
+  },
+  "scout": {
+   "name": "Scout",
+   "section": 2,
+   "status": "shadow",
+   "mandate": "Every projection runs on current, correct inputs: lineups, starters, bullpen availability and fatigue, injured list, first-pitch weather, plate umpire.",
+   "inputs": [
+    "MLB Stats API",
+    "lineup feeds",
+    "weather forecasts",
+    "data/stats/"
+   ],
+   "outputs": [
+    "freshness board",
+    "alerts on scratches, openers and weather changes after projection",
+    "lineup-time re-projection trigger (I-018)"
+   ],
+   "cadence": {
+    "offseason": "off until spring training",
+    "in_season": "morning to first pitch"
+   },
+   "judged_on": "stale-input rate at projection time; error of lineup-time re-projections vs morning projections",
+   "first_assignment": "Specify automation for 14-day starters, bullpen fatigue and injured list (I-013), and the lineup-time re-projection (I-018): sources, timing, failure handling."
+  },
+  "closer": {
+   "name": "Closer",
+   "section": 3,
+   "status": "shadow",
+   "mandate": "Owns the scoreboard's data: opening, intraday and closing totals and prices for every game, closing-line value, market movement.",
+   "inputs": [
+    "odds feed (key in Actions Secrets; owner action)",
+    "data/season-2026/game-snapshots.json (315 closes)"
+   ],
+   "outputs": [
+    "market ledger",
+    "CLV for the model and every shadow idea",
+    "steam and reverse-move log"
+   ],
+   "cadence": {
+    "offseason": "design and backfill",
+    "in_season": "open, every 2h, then T-60, T-15, T-5"
+   },
+   "judged_on": "close capture rate (>= 95% of games within 15 min of first pitch); CLV accuracy",
+   "first_assignment": "Specify the capture pipeline for I-001: feed, books, daily call budget, timing, and how one line is chosen when books disagree."
+  },
+  "professor": {
+   "name": "Professor",
+   "section": 4,
+   "status": "shadow",
+   "mandate": "Brings in outside knowledge (published research, public analysts, data documentation) and turns it into testable hypotheses.",
+   "inputs": [
+    "FanGraphs",
+    "Baseball Prospectus",
+    "Tom Tango's blog",
+    "Baseball Savant docs",
+    "academic papers on totals markets, umpires, weather, bullpens"
+   ],
+   "outputs": [
+    "ranked hypotheses: source, why the market might misprice it, the exact test"
+   ],
+   "cadence": {
+    "offseason": "weekly",
+    "in_season": "weekly"
+   },
+   "judged_on": "share of its hypotheses that pass Stage 1 of the gate",
+   "first_assignment": "Literature review of MLB totals-market efficiency and five ranked hypotheses about information the market prices slowly (the obvious public angles failed: data/season-2026/backtest-theories.json)."
+  },
+  "skeptic": {
+   "name": "Skeptic",
+   "section": 5,
+   "status": "shadow",
+   "mandate": "Tries to break every finding, the Overseer's included: lookahead, leaks, cherry-picked windows, multiple testing, small samples, data errors.",
+   "inputs": [
+    "every agent report",
+    "overseer/candidates/",
+    "overseer/results/",
+    "data/season-2026/*"
+   ],
+   "outputs": [
+    "hold or clear on each finding, with the reason",
+    "the leakage checklist (overseer/agents/LEAKAGE.md)"
+   ],
+   "cadence": {
+    "offseason": "on each new finding, weekly before the Overseer review",
+    "in_season": "same"
+   },
+   "judged_on": "problems caught before shipping; a clear that later fails counts against it",
+   "first_assignment": "Audit tools/theory_backtest.py and the 2026 data: is 'last total seen' a fair stand-in for the close on 561 games; did any projection run after the line it was compared to; is the one final-score mismatch (2026-08-29 ARI@SF, app 8 vs MLB 9) isolated. Write the leakage checklist."
+  },
+  "auditor": {
+   "name": "Auditor",
+   "section": 6,
+   "status": "shadow",
+   "mandate": "Grades every agent's calls and every shadow idea against outcomes and the close; keeps the scorecard the Overseer promotes from.",
+   "inputs": [
+    "overseer/agents/*.json",
+    "market ledger",
+    "finals"
+   ],
+   "outputs": [
+    "weekly scorecard: calls, graded, hit vs close, CLV, recommend promote / keep / bench"
+   ],
+   "cadence": {
+    "offseason": "weekly (Sundays)",
+    "in_season": "weekly (Sundays), before the Monday review"
+   },
+   "judged_on": "scorecard accuracy; every number reproduces",
+   "first_assignment": "Define the scorecard: what counts as a call for each agent, how each is graded, the 150-call promotion bar, the bench rule."
+  }
+ }
+}
