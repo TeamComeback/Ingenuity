@@ -5,7 +5,7 @@ Every change is entered here: date, agent, what changed, why, and how to undo it
 ## 2026-12-14 — I-001 phase 1: v2.7 runs headless from the unchanged app (Overseer, owner: "Please Build")
 - **What:** adds `tools/headless_run.js`. It loads the inline script of `index.html` into a Node sandbox with inert browser stubs and no network, and calls the app's own functions: the seed rosters, the same import path the auto-refresh uses for `data/stats/*.csv`, the board's slate pricer and the v2.7 engine. Commands: `selftest`, `teams`, `slate <games.json>`, `replay`. The `Overseer check` now runs `node tools/headless_run.js selftest`, so a change to `index.html` that breaks headless pricing fails the check. Ledger I-001 moves to in-progress.
 - **Evidence:** selftest passes (engine 2.7, 30 teams, all 5 stats files import). Snapshot replay, 489 v2.7 games: mean gap −0.04 runs, mean absolute gap 0.34.
-- **Not yet trusted:** the 13-game slate of 2026-09-20, priced from `data/stats`, came out about 0.5 runs below the app's numbers that day. The device's team database and any Brain overrides differ from `data/stats`. Phase 2 finds that gap before any daily workflow is added. No workflow, schedule or odds call is added here.
+- **Not yet trusted:** the 13-game slate of 2026-09-20, priced from `data/stats`, came out about 0.56 runs below the app's numbers that day. The device's team database and any Brain overrides differ from `data/stats`. Phase 2 finds that gap before any daily workflow is added. No workflow, schedule or odds call is added here.
 - **Engine:** untouched (v2.7). `index.html` is not modified.
 - **Undo:** revert this pull request.
 
