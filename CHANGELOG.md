@@ -3,11 +3,11 @@
 Every change is entered here: date, agent, what changed, why, and how to undo it (The Standard, Art. III).
 
 ## 2026-12-14 — Agents run and file their own reports (Overseer, owner: "Please Build")
-- **What:** agents may now commit one thing: their own report (`overseer/agents/<role>.json` and its history), through a pull request that merges only when the `Overseer check` passes. A new check step (`python3 tools/agents.py scope`) fails any `agent-` pull request that touches another file. The procedure is in `overseer/agents/README.md` ("Filing a report"). `overseer/CHARTER.md` section 2 and step 3, `overseer/STATE.json` → `authority`, and the README record the exception. Five weekly offseason scheduled tasks run the Historian, Professor, Closer, Skeptic and Auditor on Sundays, before the Monday review. The Scout stays off until spring training.
+- **What:** agents may now commit one thing: their own report (`overseer/agents/<role>.json` and its history), through a pull request that merges only when the `Overseer check` passes. A new check step (`python3 tools/agents.py scope`) fails any `agent-` pull request that touches another file. The procedure is in `overseer/agents/README.md` ("Filing a report"). `overseer/CHARTER.md` section 2 and step 3, `overseer/STATE.json` → `authority`, and the README record the exception. Weekly offseason scheduled tasks run the agents on Sundays, before the Monday review: the Historian and Professor tasks were created on 2026-12-14; the Closer, Skeptic and Auditor tasks still need the owner's approval to be created. The Scout stays off until spring training.
 - **Why:** no agent had ever run, and the old rule sent reports to the owner's project, where the Overseer's scheduled review cannot read them.
 - **Unchanged:** the Overseer itself still commits nothing. The ledger, charter, data and code stay proposals.
 - **Engine:** untouched (v2.7). The app is not modified.
-- **Undo:** revert this pull request and delete the five "Ingenuity agent" scheduled tasks.
+- **Undo:** revert this pull request and delete the "Ingenuity agent" scheduled tasks.
 
 ## 2026-12-14 — Ledger: two rejected ideas and a wording fix (Overseer, owner: "Please Build")
 - **What:** adds `overseer/candidates/umpire_env.py` and `overseer/candidates/fatigue_weight.py` with their gate results in `overseer/results/`, ledger items I-023 and I-024 (both rejected), notes on I-002 and I-020, the I-021 title fix (22 tests, not 21), and the review `overseer/reports/2026-12-14.md`.
