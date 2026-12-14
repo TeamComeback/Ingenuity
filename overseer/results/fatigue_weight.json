@@ -1,0 +1,38 @@
+{
+ "name": "fatigue_weight",
+ "hypothesis": "v2.7 under-weights bullpen fatigue (aFat+hFat); a walk-forward least-squares slope of v2.7's error on combined fatigue, shrunk 50%, adjusts the total. Market is thought slow to price pen availability.",
+ "source": "Charter research priority (bullpen availability); pre-registered 2026-12-14: min 60 prior games, slope shrunk x0.5, cap 1.0 run.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.848,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4669,
+ "mae_first_half": [
+  3.6584,
+  3.6514
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2824
+ ],
+ "p_improves": 0.288,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  127,
+  265,
+  0.4792
+ ],
+ "checks": {
+  "better_overall": false,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": false,
+  "changes_ge_5pct": true
+ },
+ "stage1": "REJECT"
+}
