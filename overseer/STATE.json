@@ -15,10 +15,11 @@
  "authority": {
   "granted": "2026-12-10",
   "by": "owner",
-  "level": "research-only until the owner says 'Please Build' (owner rule 2026-12-10). The Overseer and every agent propose; nothing is committed, merged or rescheduled without the owner's 'Please Build'.",
+  "level": "research-only until the owner says 'Please Build' (owner rule 2026-12-10). The Overseer and every agent propose; nothing is committed, merged or rescheduled without the owner's 'Please Build'. Exception (owner, 2026-12-14): each agent files its own report, and only that, through a pull request the Overseer check confines to overseer/agents/<role>.json and overseer/agents/history/<role>/.",
   "history": [
    "2026-12-10 morning: full autonomy within overseer/CHARTER.md",
-   "2026-12-10 afternoon: owner rule 'nothing is built until I say Please Build' (issue #11)"
+   "2026-12-10 afternoon: owner rule 'nothing is built until I say Please Build' (issue #11)",
+   "2026-12-14: owner 'Please Build' for agent reports: agents commit their own report files only, via a checked pull request; five agents scheduled weekly (Scout off until spring)"
   ]
  },
  "last_run": "2026-12-10",

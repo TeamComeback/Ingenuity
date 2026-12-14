@@ -32,6 +32,13 @@ test, and draft changes on a local branch for your own analysis. You may not com
 open pull requests, merge, or change any schedule or setting, not even reports, ledger
 updates or repairs.
 
+**One exception (owner, 2026-12-14):** each agent files its own report, and only that,
+through a pull request: `overseer/agents/<role>.json` and `overseer/agents/history/<role>/`.
+The pull request merges only when the `Overseer check` passes, and the check fails any
+`agent-` pull request that touches another file (`tools/agents.py scope`). The procedure is
+in `overseer/agents/README.md`. The Overseer's own reports, the ledger and everything
+else stay proposals.
+
 1. **Propose, don't build.** Every change you want goes in your report under **"Ready to
    build — awaiting 'Please Build'"**: what it is, why, the evidence, the exact files it
    touches, and how it would be undone. Repairs (broken data, a failed workflow, an
@@ -81,7 +88,8 @@ updates or repairs.
 2. **Audit.** Run `python3 tools/overseer_audit.py --check`, then the full audit. Report
    any integrity failure first, with the repair you propose.
 3. **Review your agents, then other agents.** Run `python3 tools/agents.py list` and read every
-   report in `overseer/agents/` filed since your last review. Act on Skeptic holds before
+   report in `overseer/agents/` filed since your last review (agents merge their reports to
+   `main` before the Monday review; also check open `agent-` pull requests whose check failed). Act on Skeptic holds before
    anything else. Turn cleared findings into candidates, put each agent's `asks_owner` into
    your report, and note any agent that is silent past its cadence. Recommend an agent for live
    status (`STATE.json` → `agents_live`) only on the Auditor's scorecard after ≥ 150 graded calls, and

@@ -4,6 +4,7 @@
   python3 tools/agents.py brief <role>              everything that agent needs for a run, as JSON
   python3 tools/agents.py save <role> <file.json>   check a report and file it (overseer/agents/<role>.json + history)
   python3 tools/agents.py check                     check every filed report (run by the Overseer check on every PR)
+  python3 tools/agents.py scope <branch> <base>     an agent-<role>-... branch may touch only that role's report files
 
 Roles and mandates live in overseer/agents/roles.json; the full framework in overseer/agents/README.md.
 Every agent starts in shadow: its calls are logged and graded, nothing acts on them, until the Overseer
@@ -121,7 +122,7 @@ def cmd_save(role, path):
     for dest in (J("overseer/agents", f"{role}.json"), J("overseer/agents/history", role, f"{stamp}.json")):
         json.dump(rep, open(dest, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"filed overseer/agents/{role}.json and history/{role}/{stamp}.json "
-          f"({len(rep.get('findings', []))} findings, status {rep['status']}). Nothing is built without the owner's 'Please Build': put this report in the owner's project, do not commit it.")
+          f"({len(rep.get('findings', []))} findings, status {rep['status']}). File it through a pull request that touches only your report (overseer/agents/README.md, 'Filing a report').")
 
 
 def check():
@@ -146,6 +147,23 @@ def check():
     return fails
 
 
+def scope(branch, base):
+    """Problems if an agent branch touches anything but its own report files."""
+    m = re.match(r"agent-([a-z]+)-", branch)
+    if not m or m.group(1) not in ROLES:
+        return [f"branch '{branch}' must be named agent-<role>-YYYY-MM-DD with a known role"]
+    role = m.group(1)
+    import subprocess
+    out = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=ROOT, capture_output=True, text=True)
+    if out.returncode:
+        return [f"git diff against {base} failed: {out.stderr.strip()[-200:]}"]
+    allowed = lambda f: f == f"overseer/agents/{role}.json" or f.startswith(f"overseer/agents/history/{role}/")
+    files = [f for f in out.stdout.split() if f]
+    if not files:
+        return ["the branch changes nothing"]
+    return [f"agent branch for '{role}' touches {f}; agents file only their own report" for f in files if not allowed(f)]
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["list"]:
@@ -154,6 +172,10 @@ if __name__ == "__main__":
         cmd_brief(a[1])
     elif a[:1] == ["save"] and len(a) == 3:
         cmd_save(a[1], a[2])
+    elif a[:1] == ["scope"] and len(a) == 3:
+        f = scope(a[1], a[2])
+        print(*(["FAIL: " + x for x in f] or ["scope: OK"]), sep="\n")
+        sys.exit(1 if f else 0)
     elif a[:1] == ["check"]:
         f = check()
         print(*(["FAIL: " + x for x in f] or ["agent reports: OK"]), sep="\n")

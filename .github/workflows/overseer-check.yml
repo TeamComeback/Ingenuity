@@ -21,5 +21,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Integrity and reproducibility
         run: python3 tools/overseer_audit.py --check
+      # Agents may file only their own report (owner, 2026-12-14; overseer/agents/README.md).
+      - name: Agent pull requests touch only their own report
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'agent-')
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 tools/agents.py scope "$HEAD_REF" "$BASE_SHA"

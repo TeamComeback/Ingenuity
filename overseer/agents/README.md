@@ -42,14 +42,14 @@ Evidence settles disagreements, never rank. The Overseer can overrule an agent o
 - **Frozen data is never edited.** Freeze new data under a new dated name.
 - **Paper only.** No agent places, sizes or recommends a real bet.
 - **Stop** when `HQ_HALT` is `true` or `overseer/STATE.json` has `enabled: false`.
-- **Nothing is built without the owner's "Please Build."** No agent commits, pushes, opens pull requests or merges, its own reports included. Reports go to the owner's project. Every proposed change goes in a **"Ready to build — awaiting 'Please Build'"** section with its evidence and the files it would touch.
+- **Nothing is built without the owner's "Please Build."** The one exception (owner, 2026-12-14): an agent files **its own report and nothing else** through a pull request (see *Filing a report* below). It never commits code, data, the ledger, the charter or another agent's report. Every proposed change goes in its report's `asks_owner` or as a finding with `proposes`, with its evidence and the files it would touch, for the Overseer to put under **"Ready to build — awaiting 'Please Build'"**.
 
 ## A run
 ```
 python3 tools/agents.py brief <role>               # what you need: mandate, your ledger items, scoreboard, last reports
 # ... do the work ...
-python3 tools/agents.py save <role> report.json    # checks it locally; do not commit the result
-# write the report to the owner's project, with a "Ready to build — awaiting 'Please Build'" section
+python3 tools/agents.py save <role> report.json    # checks it and writes overseer/agents/<role>.json + history
+# then file it: see "Filing a report" below
 ```
 
 ## Report format
@@ -71,3 +71,16 @@ python3 tools/agents.py save <role> report.json    # checks it locally; do not c
 }
 ```
 `lead`, `finding` and `rejected` are tested claims, so they need `registered` and evidence (script, data, n). A `finding` also needs q < 0.10 and both halves. `hold`/`clear` are the Skeptic's verdicts on others' work. `info` is for observations.
+
+## Filing a report
+The only thing an agent commits. Run from a fresh clone of `main`:
+```
+git checkout -b agent-<role>-YYYY-MM-DD
+python3 tools/agents.py save <role> report.json
+python3 tools/agents.py scope agent-<role>-YYYY-MM-DD origin/main   # must print "scope: OK"
+git add overseer/agents/<role>.json overseer/agents/history/<role>/
+git commit -m "<Role> report YYYY-MM-DD"
+git push -u origin agent-<role>-YYYY-MM-DD
+gh api repos/TeamComeback/ingenuity/pulls -f title="<Role> report YYYY-MM-DD" -f head=agent-<role>-YYYY-MM-DD -f base=main -f body="Agent report only."
+```
+Then wait for the `Overseer check` on the pull request's head commit (`gh api repos/TeamComeback/ingenuity/commits/<sha>/check-runs`, up to 10 minutes). Merge with `gh api -X PUT repos/TeamComeback/ingenuity/pulls/<n>/merge -f merge_method=squash` **only** if it concluded `success`. If it failed, leave the pull request open and say why in your summary; never change anything else to make it pass. The check fails any `agent-` branch that touches a file outside `overseer/agents/<role>.json` and `overseer/agents/history/<role>/`.
