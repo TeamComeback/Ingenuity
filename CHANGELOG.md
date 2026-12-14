@@ -2,6 +2,13 @@
 
 Every change is entered here: date, agent, what changed, why, and how to undo it (The Standard, Art. III).
 
+## 2026-12-14 — Ledger: two rejected ideas and a wording fix (Overseer, owner: "Please Build")
+- **What:** adds `overseer/candidates/umpire_env.py` and `overseer/candidates/fatigue_weight.py` with their gate results in `overseer/results/`, ledger items I-023 and I-024 (both rejected), notes on I-002 and I-020, the I-021 title fix (22 tests, not 21), and the review `overseer/reports/2026-12-14.md`.
+- **Why:** a rejected idea is a result worth keeping. Both were pre-registered before running.
+- **Evidence:** umpire offset MAE 3.4585 → 3.4756, P(better) 0.036; fatigue re-weight MAE 3.4585 → 3.4669, P(better) 0.288 (`python3 tools/gate.py --all`).
+- **Engine:** untouched (v2.7). The app is not modified.
+- **Undo:** revert this pull request.
+
 ## 2026-12-10 — "Please Build" rule written into the repo (Claude, owner: "Please Build", issue #11)
 - **What:** the Overseer and its agents are research-only. `overseer/CHARTER.md` section 2 (Authority) and review steps 2–4 and 7–11 now say to propose, not build. Rollback after an engine promotion is proposed as urgent, not applied. `overseer/STATE.json` → `authority` records the change. `overseer/agents/README.md` drops the rule that let agents merge their own reports. `tools/agents.py save` says not to commit. The README states the rule.
 - **Why:** the owner's rule, "nothing is built in the model until I say Please Build," replaces the full autonomy granted earlier the same day.

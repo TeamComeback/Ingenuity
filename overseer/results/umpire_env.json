@@ -1,0 +1,38 @@
+{
+ "name": "umpire_env",
+ "hypothesis": "The plate umpire shifts run scoring; offset v2.7 by the umpire's earlier-2026 runs per game minus the league's over the same earlier games, shrunk hard (k=80), capped at 0.75 runs.",
+ "source": "Public handicapping practice (Covers umpire guide; Action Network umpire tools). Pre-registered 2026-12-14 before running: min 10 prior ump games, k=80, cap 0.75; judged by the gate only.",
+ "games": 466,
+ "first": "2026-08-13",
+ "last": "2026-09-26",
+ "changed_share": 0.985,
+ "mae_v27": 3.4585,
+ "mae_candidate": 3.4756,
+ "mae_first_half": [
+  3.6584,
+  3.6805
+ ],
+ "mae_second_half": [
+  3.2585,
+  3.2707
+ ],
+ "p_improves": 0.036,
+ "ou_vs_close_v27": [
+  128,
+  264,
+  0.4848
+ ],
+ "ou_vs_close_candidate": [
+  137,
+  267,
+  0.5131
+ ],
+ "checks": {
+  "better_overall": false,
+  "better_both_halves": false,
+  "p_improves_ge_0.90": false,
+  "ou_vs_close_not_worse": true,
+  "changes_ge_5pct": true
+ },
+ "stage1": "REJECT"
+}

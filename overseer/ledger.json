@@ -28,7 +28,7 @@
    "status": "shadow",
    "source": "Overseer audit 2026-12-10",
    "opened": "2026-12-10",
-   "evidence": "2026: gap 1-1.5 hit 60.0% (n=50), 1.5+ hit 58.8% (n=17); gap under 0.5 hit 39.2% (n=120). Found by slicing, so not evidence yet. Theory backtest (872 games, last total or close): 59.1% on 110 games, +12.1% ROI, q 0.77; halves 65.5% / 52.7%.",
+   "evidence": "2026: gap 1-1.5 hit 60.0% (n=50), 1.5+ hit 58.8% (n=17); gap under 0.5 hit 39.2% (n=120). Found by slicing, so not evidence yet. Theory backtest (872 games, last total or close): 59.1% on 110 games, +12.1% ROI, q 0.77; halves 65.5% / 52.7%. Overseer 2026-12-14: the halves show decay toward the 52.4% bar; the pre-registered rule stands unchanged.",
    "next": "Pass if >= 52.4% over >= 150 qualifying 2027 games. Fail closes the idea for good.",
    "agents": [
     "auditor",
@@ -216,12 +216,12 @@
    ],
    "source": "Theory backtest 2026-12-10 (T18 mirror)",
    "opened": "2026-12-10",
-   "evidence": "57.3% overs on 328 September games, +9.8% ROI, p 0.009 but q 0.21 after correcting for 22 tests; halves 60.4% / 54.3%. One season, one month.",
-   "next": "Historian: re-test on 2015-2025 closing totals once a source is verified. Passes only if it holds in most prior seasons."
+   "evidence": "57.3% overs on 328 September games, +9.8% ROI, p 0.009 but q 0.21 after correcting for 22 tests; halves 60.4% / 54.3%. One season, one month. Overseer 2026-12-14: overs on every game ran 46.4% in the first half of the sample and 56.1% in the second (T01), and series-opener overs (T13) show the same 50.7% / 58.7% split, so the September lead may be the same late-season drift, not a separate effect.",
+   "next": "Historian: re-test on 2015-2025 closing totals once a source is verified. Passes only if it holds in most prior seasons. Test it with a month control (September against August in each season), not as a stand-alone angle."
   },
   {
    "id": "I-021",
-   "title": "Public betting angles against the 2026 totals (21 theories)",
+   "title": "Public betting angles against the 2026 totals (22 tests: 20 public angles and 2 v2.7 checks)",
    "status": "rejected",
    "agents": [
     "historian",
@@ -248,6 +248,30 @@
    "opened": "2026-12-10",
    "evidence": "overseer/agents/ (roles, framework), tools/agents.py (brief, save, check). All in shadow. Reports are checked by the Overseer check on every pull request.",
    "next": "Owner branches one chat per agent; Skeptic first."
+  },
+  {
+   "id": "I-023",
+   "title": "Plate-umpire run-environment offset",
+   "status": "rejected",
+   "agents": [
+    "professor"
+   ],
+   "source": "Public handicapping practice (Covers umpire guide, https://www.covers.com/mlb/how-to-handicap-mlb-umpire-betting-stats). Pre-registered 2026-12-14: min 10 prior umpire games, shrink k=80, cap 0.75 runs.",
+   "opened": "2026-12-14",
+   "evidence": "Gate (466 v2.7 games, walk-forward, umpire history from data/season-2026/game-context.json): MAE 3.4585 -> 3.4756, P(better) 0.036; touches 98% of games. overseer/candidates/umpire_env.py, overseer/results/umpire_env.json. The theory backtest's umpire angle (T19) also failed: 49.2%, q 0.96.",
+   "next": "Reopen only with multi-season umpire data (Historian) showing a stable year-to-year umpire effect."
+  },
+  {
+   "id": "I-024",
+   "title": "Re-weight bullpen fatigue (v2.7 under-weights it?)",
+   "status": "rejected",
+   "agents": [
+    "scout"
+   ],
+   "source": "Charter research priority (bullpen availability). Pre-registered 2026-12-14: min 60 prior games, walk-forward slope shrunk x0.5, cap 1 run.",
+   "opened": "2026-12-14",
+   "evidence": "Gate: MAE 3.4585 -> 3.4669, P(better) 0.288; O/U vs close 48.5% -> 47.9%. overseer/candidates/fatigue_weight.py, overseer/results/fatigue_weight.json. A re-weight does not improve on v2.7's existing fatigue term.",
+   "next": "Reopen only with a better fatigue input (pitch counts by reliever, I-013), not a re-weight of the current one."
   }
  ]
 }
