@@ -32,3 +32,6 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 tools/agents.py scope "$HEAD_REF" "$BASE_SHA"
+      # I-001: the app's own engine must keep running headless (no network, index.html unchanged).
+      - name: Headless v2.7 selftest
+        run: node tools/headless_run.js selftest

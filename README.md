@@ -33,6 +33,10 @@ No API keys are used or stored. This repository is public; never commit keys.
 
 `python3 tools/backtest_intervals.py data/season-2026/game-snapshots.json` tests whether a narrower 80% band ("v2.7-narrow", rescaled around the model total; v2.7 untouched) would sit closer to target. Result (`data/season-2026/backtest-intervals.json`): **not needed**. v2.7's band covers **80.1%** of its 487 games (mean width 9.9 runs). A rescale fit on games before 2026-09-15 came out wider (1.2x), and v2.7 covered 85.6% of the later games, so the gap is noise. *The first version of this test (PR #5) read a file that was never committed; the Overseer rebuilt it on committed data on 2026-12-10 with the same verdict.*
 
+## Headless v2.7 (I-001, phase 1)
+
+`node tools/headless_run.js selftest` runs the app's own engine and slate pricer in Node, straight from the unchanged `index.html`, with no network. `teams` builds the team database from the seed rosters and `data/stats/`; `slate <games.json>` prices a slate; `replay` re-prices the frozen 2026 snapshots as a sanity check. It is not yet trusted for daily use: full-slate parity with the app is still open (ledger I-001).
+
 ## The Overseer
 
 An agent that reviews Ingenuity every week (daily in season), working to the standing orders in `overseer/CHARTER.md`. **Owner rule (2026-12-10): nothing is built until the owner says "Please Build."** The Overseer and its agents research, test and propose. They don't commit or merge, with one exception (owner, 2026-12-14): each agent files its own weekly report, and only that, through a pull request that the `Overseer check` confines to its report files.
