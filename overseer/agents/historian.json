@@ -1,0 +1,56 @@
+{
+ "agent": "historian",
+ "run_at": "2026-12-20T15:55:00-05:00",
+ "status": "degraded",
+ "findings": [
+  {
+   "id": "H-001",
+   "claim": "No historical closing-totals source is verified yet: the strongest candidates for 2015-2025 are a paid OddsWarehouse or Scottfree CSV (closing over/under listed) and free SportsBookReview-derived sets (2014-2019 and 2021-2025), and none could be downloaded or checked row by row from this run.",
+   "registered": "n/a (source survey, not a tested claim)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "H-002",
+   "claim": "Candidate sources, with what their pages state (read 2026-12-20): (a) OddsWarehouse MLB database, 2009-2026, 'Opening and Closing Over/Under', $99 page price (meta says $39), shown 'sold out', reviews report missing October 2025 games and typos - https://www.oddswarehouse.com/products/mlb-historical-sports-betting-odds-database ; (b) Princeton DSS holds OddsWarehouse MLB 2009-2023 with opening and closing O/U (institutional access) - https://dss.princeton.edu/catalog/resource6741 ; (c) Scottfree Analytics CSV, 'Closing moneyline, run line, and over/under data', 146-column schema, $69, season range not stated - https://shop.scottfreellc.com/shop/p/mlb-historical-odds-data ; (d) pwu97/bettingtools R data 2014-2019 with close_ou_line and close_ou_odds, sourced from sportsbookreviewsonline.com - https://rdrr.io/github/pwu97/bettingtools/src/R/mlb_data.R ; (e) ArnavSaraogi/mlb-odds-scraper JSON release 2021-03-20 to 2025-08-16 from SportsBookReview with openingLine/currentLine (currentLine not confirmed as the close; no licence file) - https://github.com/ArnavSaraogi/mlb-odds-scraper . Checked and rejected: sports-statistics.com no longer offers the 2010-2021 MLB odds download (page now redirects to a generic dataset index) - https://sports-statistics.com/sports-data/mlb-historical-odds-scores-datasets/ . No free source covers 2020 cleanly; 2015-2019 plus 2021-2025 free coverage would need two differently built sets joined.",
+   "registered": "n/a (source survey)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "H-003",
+   "claim": "Proposed verification bar before any source is accepted: (1) coverage >= 98% of regular-season games per season, doubleheaders keyed by date + scheduled start + teams; (2) cross-check against the 276 games in data/season-2026/graded-games.json that have a close - median absolute difference in closing total <= 0.25 runs and >= 90% exact matches (needs 2026 rows, which OddsWarehouse lists); (3) spot-check 50 random 2015-2025 games against a second independent source (an SBR-derived set); (4) record the closing book and timestamp convention; (5) freeze the accepted file under data/history/closing-totals-<source>-<YYYY-MM-DD>.csv with a SHA-256 in a manifest.",
+   "registered": "n/a (method)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "H-004",
+   "claim": "Proposed archive schema for data/history/: one row per game with game_pk (MLB Stats API), season, date, scheduled_start_et, doubleheader_game, away, home (Stats API team ids and names), park_id, final_away, final_home, innings, open_total, open_over_price, open_under_price, close_total, close_over_price, close_under_price, close_book, close_source, close_captured_at, plus pre-game-only context columns (temp_f, wind_mph, wind_dir, roof, hp_umpire_id, away_rest_days, home_rest_days, series_game_no); joined to finals by game_pk; any column not knowable before first pitch is kept out of feature files.",
+   "registered": "n/a (design)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "H-005",
+   "claim": "I-020 (September overs) and the series-opener overs re-test are not run this week: they need prior-season closing totals in the repository, and none is there. Registered in advance for when data lands: per season 2015-2025 (excluding 2020), compare over rate against the close in September with August of the same season; side = over; subset = regular-season games with a close, pushes excluded; pass bar = September over rate above August in at least 7 of 10 seasons AND a pooled season-stratified test with BH q < 0.10 in a batch that also includes series-opener overs (game 1 of series vs games 2+ in the same month) and all-games first-half vs second-half drift (the T01 control).",
+   "registered": "as written in the claim; written 2026-12-20 before any prior-season data was seen",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  }
+ ],
+ "issues": [
+  "No data/history/ directory exists; cross-season work is blocked until a closing-totals file is frozen in the repository.",
+  "The HQ_HALT Actions variable could not be read from this environment (proxy 403); STATE.json enabled=true was the only stop check that ran.",
+  "This run could not download or open any candidate dataset (cloud shell network allowlist), so no source is verified row by row."
+ ],
+ "asks_owner": [
+  "Choose the closing-totals source: buy one (Scottfree CSV, $69 listed, seasons to confirm; or OddsWarehouse, 2009-2026, listed $99 but shown sold out), or approve the free route (SportsBookReview-derived 2014-2019 and 2021-2025 sets, no clear licence, 2020 gap). A paid file would need to be added to the repository by you or under a 'Please Build'.",
+  "Approve, under 'Please Build', creating data/history/ with the schema in H-004 and the verification checks in H-003 (a new script, e.g. tools/history_verify.py), so the I-020 re-test in H-005 can run."
+ ]
+}
