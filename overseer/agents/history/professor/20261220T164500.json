@@ -1,0 +1,65 @@
+{
+ "agent": "professor",
+ "run_at": "2026-12-20T16:45:00-05:00",
+ "status": "ok",
+ "findings": [
+  {
+   "id": "P-001",
+   "claim": "Literature review: the published MLB over/under studies find the market broadly efficient, so the prior on any simple angle is low. Brown & Abraham (J. Sports Economics 3(4), 2002, 1996-2000 seasons) found only a streak strategy profitable in 1997 and judged the market 'efficient' (https://journals.sagepub.com/doi/10.1177/152700250200300401); Bickel & Kim (Applied Financial Economics 24(18), 2014, closing lines 2000-2007) found 'little evidence that the over-under market is inefficient' (https://www.researchgate.net/publication/263511852_Re-examining_the_efficiency_of_the_Major_League_Baseball_over-under_betting_market). This agrees with our own 22 failed public angles (data/season-2026/backtest-theories.json, all q >= 0.207). The documented exceptions are narrow: composite air density (P-002), and line-movement overreaction (P-003). Weather undervaluation in totals is documented in the NFL (Borghesi 2008, https://ideas.repec.org/a/taf/apfiec/v18y2008i12p947-953.html) and college football (Salaga & Howley 2024, https://ideas.repec.org/a/taf/apeclt/v31y2024i8p779-782.html), which are analogues only.",
+   "registered": "n/a (literature review, untested)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "P-002",
+   "claim": "Hypothesis 1 (rank 1): the totals market prices composite air density (temperature, elevation, humidity, barometric pressure) more slowly than temperature alone. Source: Paul, Weinbach & Weinbach, Int. J. Sport Finance 9(3), 2014 (2012 season): 'air density has an inverse relationship with total runs scored' beyond the betting total, and 'simple betting strategies ... yield positive returns' (https://ideas.repec.org/a/jsf/intjsf/v9y2014i3p249-260.html). Physics: Nathan (THT 2016) gives +3.3 ft fly-ball carry per 10-degree rise and +5.9 ft per 1,000 ft elevation (https://tht.fangraphs.com/going-deep-on-goin-deep/). Why mispriced: books and bettors key on temperature and wind headlines; humidity and pressure are invisible to them. Our heat-only (T06, q 0.962) and cold (I-006) tests do not test this composite.",
+   "registered": "Pre-registration for the test (not yet run): compute air density (kg/m^3) from the pre-game forecast (temp, dew point, station pressure, park elevation) captured before first pitch; roofed-closed games excluded. Side: over when density is in the lowest 20% of the walk-forward sample, under in the highest 20%. Bar: gate Stage 1 as a candidate offset to v2.7 (MAE vs walk-forward, P(better) as in tools/gate.py), plus O/U vs CLOSE hit rate with BH q < 0.10 across this batch of five and the same sign in both halves. Blocker: humidity and pressure are not in data/season-2026/game-snapshots.json (wx has temp, wind, dir, roof only); needs Scout capture from 2027 or a multi-season archive with historical weather.",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "candidate air_density (not yet written)"
+  },
+  {
+   "id": "P-003",
+   "claim": "Hypothesis 2 (rank 2): MLB lines overreact intraday, so large open-to-close moves partly revert, and lines at first pitch on weekend day games are worse than ~90 minutes earlier. Source: Simon, 'Inefficient Forecasts at the Sportsbook', Management Science 70(12), 2024, 3,681 MLB games, four books: lines 'tend to overreact, exhibiting significant negatively autocorrelated changes' and weekend day-game start-time forecasts are 'significantly worse than forecasts 90 minutes earlier' (https://ideas.repec.org/a/inm/ormnsc/v70y2024i12p8583-8611.html); the abstract does not say whether totals were in the sample. Supporting: Paul & Weinbach, J. Sports Economics 9(4), 2008, fading first moves profitable at a Las Vegas book, not offshore (https://ideas.repec.org/a/sae/jospec/v9y2008i4p371-386.html). Our T05 'fade the move' went 54.3% on n=94 (q 0.962): right sign, far too small.",
+   "registered": "Pre-registration (not yet run): needs timestamped multi-snapshot totals (I-001 capture: open, every 30 min, T-90, close). Side: against any open-to-T-90 move of >= 0.5 run (or equivalent price move of >= 20 cents), graded vs the final at the T-90 line; secondary: compare MAE of T-90 line vs closing line on weekend day games. Bar: hit rate vs the CLOSE at q < 0.10 in this batch, both halves same sign, n >= 200 moves. Can only be run on 2027 captures unless a multi-snapshot archive is bought.",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none (needs I-001 line snapshots)"
+  },
+  {
+   "id": "P-004",
+   "claim": "Hypothesis 3 (rank 3): wind matters only at a few parks (Wrigley above all), so generic 'wind out/in 5+ mph' tests dilute a real park-specific effect. Source: MLB/Statcast (Petriello, 2025): more than 40% of balls pushed 25+ ft by wind in 2023-24 were at Wrigley, and 5 mph of tailwind adds 'nearly 19 feet' (https://www.mlb.com/news/the-big-impact-of-wind-on-baseball-outcomes). Action Network/Bet Labs (2005-c.2019, not pre-registered): Wrigley wind-out overs 77-44 (63.6%), wind-in unders 99-69 (58.9%), while San Francisco and Anaheim wind-out overs are below 50% (https://www.actionnetwork.com/mlb/mlb-weather-betting-over-unders-wind-heat-trends-data). Why mispriced: a single public wind rule is applied to all parks. Caveat: the Bet Labs splits are data-mined and the Wrigley edge may have been priced since. Our generic T07/T08 failed (q 0.962).",
+   "registered": "Pre-registration (not yet run): Wrigley Field only, day and night, forecast wind >= 10 mph blowing out (over) or in (under), direction from the park's centre-field bearing; graded vs CLOSE. Bar: q < 0.10 in this batch, both halves and at least 3 of the seasons tested with the same sign, n >= 150. Needs a multi-season closing-totals archive (Historian H-002) joined to historical weather; a 2026 Wrigley subset is far too small.",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none (needs multi-season archive)"
+  },
+  {
+   "id": "P-005",
+   "claim": "Hypothesis 4 (rank 4): information released after the morning line (confirmed lineups, starter scratches) is absorbed with a lag, so a lineup-time re-projection that disagrees with the line at lineup time predicts the close's direction. Source: Simon (2024) shows forecasts do not improve monotonically toward first pitch (https://ideas.repec.org/a/inm/ormnsc/v70y2024i12p8583-8611.html); our own ledger I-018 (project after confirmed lineups). This targets the Art. II CLV standard directly, which v2.7 currently misses (44 of 88 moves toward the model).",
+   "registered": "Pre-registration (not yet run): for each 2027 game, line L1 and v2.7 projection at lineup confirmation; side = direction of (projection - L1) when |diff| >= 0.75 run; success = closing line moves from L1 toward the projection. Bar: share of moves toward the model > 50% with one-sided binomial p, BH q < 0.10 in this batch, both halves, n >= 150 moves. Needs I-018 and I-001 timestamped snapshots; untestable on frozen 2026 data (no lineup-time projection recorded).",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none (depends on I-018, I-001)"
+  },
+  {
+   "id": "P-006",
+   "claim": "Hypothesis 5 (rank 5): the market prices the starter's quality well but prices expected bullpen innings x bullpen availability slowly; short-leash starters (low pitch-count history) in front of a taxed pen should push totals up. Source: Carleton (BP 2016, via SABR) argues the third-time-through decline tracks pitch count rather than familiarity (https://sabr.org/latest/carleton-is-there-really-a-times-through-the-order-penalty). Evidence is thin: the BP bullpen-usage piece I found is paywalled (https://www.baseballprospectus.com/news/article/54811/from-the-outfield-grass-is-there-an-advantage-to-using-fewer-relievers) and our T14 'both pens fatigued' had n=31. Ranked last for that reason.",
+   "registered": "Pre-registration (not yet run): expected relief innings = 9 - starter's trailing-5-start mean innings (pre-game only); pen tax = relief pitches over the previous 3 days for the team's top-5 relievers by leverage (I-013 data). Side: over when expected relief innings >= 4.0 and pen tax is in the top quartile; under when expected relief innings <= 3.0 and pen tax is in the bottom quartile. Graded vs CLOSE; bar q < 0.10 in this batch, both halves, n >= 150. Needs I-013 automated pen-fatigue refresh.",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none (depends on I-013)"
+  }
+ ],
+ "issues": [
+  "The HQ_HALT check could not be run: the GitHub Actions variables endpoint is refused through this session's proxy (HTTP 403). STATE.json enabled=true, so the run continued.",
+  "The add_repo tool was not available in this session; an existing clone of TeamComeback/ingenuity was used after a pull of main.",
+  "Several primary sources were readable only as abstracts (paywalls: Brown & Abraham 2002, Bickel & Kim 2014, Paul/Weinbach 2014, Simon 2024 full text, BP 2019). Effect sizes in those papers are not verified beyond the abstracts.",
+  "None of the five hypotheses can be tested on the frozen 2026 data as it stands: P-002 needs humidity and pressure, P-003 needs timestamped line snapshots, P-004 needs a multi-season archive, P-005 needs lineup-time projections, P-006 needs pen-fatigue data. Each is registered now so the test is fixed before any data arrives."
+ ],
+ "asks_owner": [
+  "Whether to buy a multi-season closing-totals archive (Historian H-002 lists candidates, e.g. OddsWarehouse). Without it, P-002 (historical weather join) and P-004 (Wrigley wind) can only be tested on 2027 live games, a year away. Paper research only; no betting decision involved.",
+  "Whether to have the I-001 capture include humidity, pressure and dew point, plus line snapshots every 30 minutes and at T-90. This is a proposal for the Overseer's 'Ready to build — awaiting Please Build' list; it would touch tools/headless_run.js and the snapshot schema, not the v2.7 engine."
+ ]
+}
