@@ -1,0 +1,49 @@
+{
+ "agent": "professor",
+ "run_at": "2026-12-27T16:50:00-05:00",
+ "status": "ok",
+ "findings": [
+  {
+   "id": "P-007",
+   "claim": "New hypothesis, now ranked 1 because it is the only one testable on a closing-totals archive alone: overs go over the market close more often in series openers than in later games of a series. Two seasons already agree in direction: 2026 T13 'over, series opener' 54.7% (n 276, p 0.132, q 0.962, halves 0.507/0.587; data/season-2026/backtest-theories.json), and the Historian's one-season look at 2025 (H-009) found openers 53.3% (376-330) against games 2+ 45.6% (676-807), not yet reproducible from the repository. Outside research gives a mechanism but no direct test: no source found compares first-game-of-series scoring with later games, and SABR's within-game study says outright 'this possibility remains unexplored' (Smith, BRJ 34, 2005, https://sabr.org/journal/article/do-batters-learn-during-a-game/). Across-game familiarity evidence is mixed: intra-division games score ~0.05 runs/game more, 'familiarity favors the offense' (Tourtellotte, THT 2013, https://tht.fangraphs.com/divisional-games-and-higher-offense/); postseason relievers allowed 180+ more OPS points the third time a batter saw them in a series 2016-23, but not in 2024 (Petriello, MLB.com 2024, https://www.mlb.com/dodgers/news/world-series-impact-of-reliever-familiarity-effect); regular-rest starters showed no second-start penalty in a series (Lindbergh, The Ringer 2016, https://www.theringer.com/2016/10/21/16043096/mlb-playoff-familiarity-effect-myth-ecd91005b5bf). Familiarity predicts the opposite of the observed sign (later games should favour hitters), so if the opener effect is real the likelier cause is something else that differs by series position (travel/off-day before openers, day/night mix, Friday openers, rotation alignment). Why the market might misprice it: totals are set game by game from starters, park and weather; series position is not a standard input.",
+   "registered": "Pre-registration, written 2026-12-27 before any 2015-2024 data has been seen by this agent. Data: Historian's verified 2015-2024 closing-totals archive (H-003/H-005 bar) joined to MLB Stats API seriesGameNumber; regular season only; 2020 included but reported separately; 2025 and 2026 EXCLUDED from the confirmatory test because both were already looked at. Primary test (1 test): over rate vs CLOSE in series game 1 minus over rate in series games 2+, pushes dropped; two-sided two-proportion z test; pass bar p < 0.05 AND same sign in at least 7 of the 10 seasons AND same sign in 2015-2019 and 2021-2024 halves. Secondary, descriptive only (reported, never used to rescue the primary): the same split within (a) openers where the away team had an off day the day before vs not, (b) day vs night, (c) Friday vs other weekdays. If the primary passes, it becomes candidate series_opener_over for gate Stage 1 as a v2.7 offset on 2027 shadow games. Paper only.",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "candidate series_opener_over (not written; needs the 2015-2024 archive)"
+  },
+  {
+   "id": "P-008",
+   "claim": "Downgrade of P-006 (bullpen fatigue) on outside evidence: measured reliever fatigue effects are small. Zero-days-rest relief appearances allowed 'only 0.2 more runs per nine innings' than the same pitchers' rested RA/9, about two runs over 87 innings across the league (Clemens, FanGraphs, 2022-04-26, https://blogs.fangraphs.com/how-bigger-bullpens-are-constraining-offense); a third consecutive day costs 'no more than a quarter of a run in ERA', 'fatigue doesn't appear to be major factor' (Click, Baseball Prospectus, 2005-10-13, https://baseballprospectus.com/news/article/4538/crooked-numbers-in-need-of-relief). Spread over the 1-3 relief innings a tired reliever actually pitches, that is a few hundredths of a run per game, far below the half-run granularity of a total, which agrees with our failed T14 (n 31) and fatigue_weight candidate (overseer/results/fatigue_weight.json). P-006 moves from rank 5 to 6 and should be retired unless I-013 data shows a much larger effect than these.",
+   "registered": "n/a (literature update, untested)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "P-009",
+   "claim": "Source check on P-003 (line overreaction): Simon (Management Science 70(12), 2024; 3,681 MLB games, four books) is still verified only at abstract level: 'betting lines tend to overreact, exhibiting significant negatively autocorrelated changes', with 'simple betting strategies that would have yielded significant profit' (https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2022.00456 ; https://econpapers.repec.org/RePEc:inm:ormnsc:v:70:y:2024:i:12:p:8583-8611). Neither page says whether totals are in the sample, the years, the books, or any effect size, so P-003 stays at rank 3 with a flag: it may be a moneyline result that does not transfer to totals. The Historian's H-008 lead (The Odds Gap: per-book earliest and closing prices with timestamps from 2026-06-03) could give a first, small test of P-003 on 2026 data before I-001 captures 2027.",
+   "registered": "n/a (source check)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  },
+  {
+   "id": "P-010",
+   "claim": "Current ranking of the six registered hypotheses, by how soon each can be tested and the strength of outside support: 1 P-007 series opener overs (needs only the 2015-2024 closing archive + Stats API); 2 P-002 composite air density (needs historical humidity/pressure or 2027 capture); 3 P-003 intraday overreaction (needs timestamped snapshots; totals coverage of the source unverified); 4 P-004 Wrigley-only wind (needs archive + historical weather); 5 P-005 lineup-time re-projection vs close (needs I-018 and I-001); 6 P-006 bullpen-innings x pen tax (outside evidence says the effect is small, P-008). The pre-registrations in the 2026-12-20 report (P-002 to P-006) stand unchanged; together with P-007 the confirmatory batch is six tests for BH correction.",
+   "registered": "n/a (ranking)",
+   "evidence": {},
+   "verdict": "info",
+   "proposes": "none"
+  }
+ ],
+ "issues": [
+  "The HQ_HALT check could not be run: the GitHub Actions variables endpoint is refused through this session's proxy (HTTP 403). STATE.json enabled=true, so the run continued.",
+  "The add_repo tool was not available in this session; the existing clone of TeamComeback/ingenuity was used after a pull of main.",
+  "P-007's 2025 numbers come from the Historian's scratch-space look (H-009) and are not reproducible from the repository yet; the 2015-2024 test must not use 2025 or 2026, which have both been seen.",
+  "Simon (2024) full text remains paywalled; its bet types, years and effect sizes are unverified."
+ ],
+ "asks_owner": [
+  "Still open from last week: whether to obtain a multi-season closing-totals archive (Historian H-006/H-008 list the options). It now also gates P-007, the highest-ranked hypothesis, which needs nothing else. Paper research only; no betting decision involved.",
+  "Still open from last week: whether the I-001 capture should include humidity, pressure and dew point plus line snapshots every 30 minutes and at T-90 (proposal for the Overseer's 'Ready to build — awaiting Please Build' list; touches tools/headless_run.js and the snapshot schema, not the v2.7 engine)."
+ ]
+}
